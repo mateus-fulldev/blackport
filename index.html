@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BlackPort — Global Trade Platform</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080b12;--bg2:#0d1220;--bg3:#111827;
+  --neon:#00d4ff;--neon2:#0099cc;--neon3:rgba(0,212,255,.12);
+  --exp:#a855f7;--exp2:rgba(168,85,247,.15);--exp3:rgba(168,85,247,.07);
+  --gold:#c9a84c;--gold2:#e6c06a;
+  --text:#f0f4ff;--text2:#8899bb;--text3:#4a5a7a;
+  --border:rgba(0,212,255,.15);--border2:rgba(0,212,255,.08);--borderE:rgba(168,85,247,.2);
+  --green:#00e5a0;--amber:#f5a623;--red:#ff4d6d;
+  --r:10px;--r2:16px
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--neon2);border-radius:2px}
+
+/* ── LANG OVERLAY ── */
+#lang-overlay{position:fixed;inset:0;z-index:9999;background:rgba(8,11,18,.97);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.lang-box{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:2.5rem 2rem;max-width:560px;width:92%;text-align:center}
+.lang-box h2{font-size:1.6rem;font-weight:900;margin-bottom:.35rem}
+.lang-box h2 span{color:var(--neon)}
+.lang-box p{font-size:13px;color:var(--text2);margin-bottom:1.75rem}
+.lang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.6rem}
+.lang-btn{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);padding:.8rem .5rem;cursor:pointer;transition:all .2s;text-align:center}
+.lang-btn:hover{border-color:var(--neon);background:var(--neon3)}
+.lang-btn .lf{font-size:1.7rem;margin-bottom:.25rem}
+.lang-btn .ln{font-size:.78rem;font-weight:700;color:var(--text)}
+.lang-btn .lnat{font-size:.68rem;color:var(--text2)}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:500;background:rgba(8,11,18,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2);height:60px;padding:0 1.5rem;display:flex;align-items:center;gap:1rem}
+.nlogo{font-size:19px;font-weight:900;display:flex;align-items:center;gap:7px;cursor:pointer;flex-shrink:0;color:var(--text);user-select:none}
+.nlogo-ic{width:30px;height:30px;background:var(--neon);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.nlogo-ic svg{width:16px;height:16px}
+.nlogo span{color:var(--neon)}
+.nmenu{display:flex;gap:2px;flex:1}
+/* top-level nav item wrapper */
+.nitem{position:relative}
+.nitem>button{background:none;border:none;color:var(--text2);cursor:pointer;padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:500;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:4px;height:60px}
+.nitem>button:hover,.nitem>button.act{color:var(--text);background:var(--bg3)}
+.nitem>button.act{color:var(--neon)}
+.narr{font-size:9px;opacity:.5;transition:transform .2s}
+.nitem:hover .narr{transform:rotate(180deg)}
+/* dropdown */
+.ndrop{display:none;position:absolute;top:60px;left:0;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r2);padding:.5rem;min-width:215px;z-index:600;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.ndrop.edrop{border-color:var(--borderE)}
+.nitem:hover .ndrop{display:block}
+.dlink{display:flex;align-items:center;gap:.65rem;padding:.55rem .75rem;border-radius:8px;cursor:pointer;transition:all .2s;font-size:12.5px;color:var(--text2);user-select:none}
+.dlink:hover{background:var(--bg3);color:var(--text)}
+.dlink.act{color:var(--neon);background:var(--neon3)}
+.dlink.acte{color:var(--exp);background:var(--exp3)}
+.dlink-ic{font-size:14px;width:20px;text-align:center;flex-shrink:0}
+.ndivider{height:1px;background:var(--border2);margin:.35rem 0}
+.nright{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.btn-lang{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);padding:5px 11px;border-radius:8px;font-size:12px;cursor:pointer;transition:all .2s}
+.btn-lang:hover{border-color:var(--neon);color:var(--neon)}
+.btn-login{background:none;border:1px solid var(--border2);color:var(--text2);padding:6px 12px;border-radius:var(--r);font-size:12.5px;cursor:pointer;transition:all .2s}
+.btn-login:hover{border-color:var(--neon);color:var(--neon)}
+.btn-cta{background:var(--neon);color:#080b12;border:none;padding:7px 16px;border-radius:var(--r);font-size:12.5px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-cta:hover{background:#33ddff}
+
+/* ── PAGES ── */
+.pg{display:none}.pg.on{display:block}
+.sec{padding:2.5rem 2rem;max-width:1100px;margin:0 auto}
+
+/* ── HERO ── */
+.hero-wrap{position:relative;overflow:hidden;padding:5rem 2rem 4rem;text-align:center}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(0,212,255,.07),transparent 60%),radial-gradient(ellipse at 70% 50%,rgba(168,85,247,.07),transparent 60%);pointer-events:none}
+.hero-inner{max-width:800px;margin:0 auto;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border);border-radius:24px;padding:5px 16px;font-size:12px;color:var(--neon);margin-bottom:1.75rem;font-weight:600}
+.bdot{width:7px;height:7px;background:var(--neon);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{font-size:clamp(2rem,5.5vw,3.6rem);font-weight:900;line-height:1.1;letter-spacing:-1.5px;margin-bottom:1.25rem}
+.cn{color:var(--neon)}.ce{color:var(--exp)}.cg{color:var(--gold2)}
+.hero p{font-size:1rem;color:var(--text2);max-width:560px;margin:0 auto 2.25rem;line-height:1.7}
+.hbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-n{background:var(--neon);color:#080b12;border:none;padding:11px 26px;border-radius:var(--r);font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-n:hover{background:#33ddff;transform:translateY(-1px)}
+.btn-e{background:var(--exp);color:#fff;border:none;padding:11px 26px;border-radius:var(--r);font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-e:hover{background:#c084fc;transform:translateY(-1px)}
+.btn-g{background:none;color:var(--text);border:1px solid var(--border2);padding:11px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-g:hover{border-color:var(--neon);color:var(--neon)}
+.hero-stats{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--border2)}
+.snum{font-size:1.9rem;font-weight:900;letter-spacing:-1px}
+.slbl{font-size:12px;color:var(--text2);margin-top:2px}
+
+/* ── SECTION TITLES ── */
+.stitle{font-size:1.5rem;font-weight:800;letter-spacing:-.5px}
+.ssub{color:var(--text2);margin-top:.3rem;font-size:.9rem}
+.sec-hdr{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.75rem}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:3px 11px;font-size:11.5px;font-weight:600}
+.chip-n{background:var(--neon3);border:1px solid var(--border);color:var(--neon)}
+.chip-e{background:var(--exp3);border:1px solid var(--borderE);color:var(--exp)}
+.chip-g{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);color:var(--gold2)}
+
+/* ── FEAT GRID ── */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:1px;background:var(--border2);border:1px solid var(--border2);border-radius:var(--r2);overflow:hidden}
+.feat{background:var(--bg2);padding:1.4rem;transition:background .2s}
+.feat:hover{background:var(--bg3)}
+.feat-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:.85rem}
+.fic-n{background:var(--neon3);border:1px solid var(--border)}
+.fic-e{background:var(--exp3);border:1px solid var(--borderE)}
+.feat h3{font-size:.9rem;font-weight:700;margin-bottom:.3rem}
+.feat p{font-size:12.5px;color:var(--text2);line-height:1.55}
+
+/* ── CARDS ── */
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:.9rem}
+.card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r2);padding:1.1rem;transition:all .2s}
+.card:hover{border-color:var(--border);transform:translateY(-2px)}
+.card.e:hover{border-color:var(--borderE)}
+.tag{background:var(--bg3);border:1px solid var(--border2);font-size:11px;padding:2px 8px;border-radius:20px;color:var(--text2)}
+
+/* ── SEARCH BAR ── */
+.sbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1.25rem}
+.sbar input,.sbar select,.inp{background:var(--bg2);border:1px solid var(--border2);color:var(--text);padding:9px 13px;border-radius:var(--r);font-size:13px;flex:1;min-width:120px;transition:border .2s}
+.sbar input:focus,.sbar select:focus,.inp:focus{outline:none;border-color:var(--neon)}
+.inp-e:focus{border-color:var(--exp)!important}
+.sbar select option{background:var(--bg2)}
+.btn-sm{padding:7px 13px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:none;transition:all .2s}
+.bsn{background:var(--neon);color:#080b12}.bsn:hover{background:#33ddff}
+.bse{background:var(--exp);color:#fff}.bse:hover{background:#c084fc}
+.bsg{background:var(--bg3);color:var(--text2);border:1px solid var(--border2)}.bsg:hover{border-color:var(--neon);color:var(--neon)}
+.fav-btn{background:none;border:1px solid var(--border2);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:13px;color:var(--text2);transition:all .2s}
+.fav-btn:hover,.fav-btn.active{border-color:var(--red);color:var(--red)}
+
+/* ── SUPPLIER / PRODUCT CARDS ── */
+.risk-low{background:rgba(0,229,160,.12);color:#00e5a0}
+.risk-med{background:rgba(245,166,35,.12);color:#f5a623}
+.risk-high{background:rgba(255,77,109,.12);color:#ff4d6d}
+.opp-bar{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;margin:.3rem 0}
+.opp-fill{height:100%;background:var(--neon);border-radius:2px}
+.prod-trend{position:absolute;top:8px;right:8px;background:rgba(0,229,160,.15);border:1px solid rgba(0,229,160,.3);border-radius:20px;font-size:10px;font-weight:800;color:var(--green);padding:2px 8px}
+
+/* ── SIMULATORS ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+@media(max-width:640px){.two-col,.testi-grid,.plans,.chat-wrap{grid-template-columns:1fr!important}}
+.form-box{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r2);padding:1.5rem}
+.form-box.e{border-color:var(--borderE)}
+.lbl{display:block;font-size:11px;font-weight:700;color:var(--text2);margin-bottom:5px;margin-top:.9rem;letter-spacing:.3px;text-transform:uppercase}
+.lbl:first-child{margin-top:0}
+.finp{width:100%;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:9px 13px;border-radius:var(--r);font-size:13.5px;transition:border .2s}
+.finp:focus{outline:none;border-color:var(--neon)}
+.res-box{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r2);padding:1.5rem}
+.res-box.e{border-color:var(--borderE)}
+.res-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border2);font-size:13px}
+.res-row:last-child{border-bottom:none;font-weight:800;font-size:.95rem;margin-top:.4rem}
+.rv{font-weight:700;color:var(--neon)}.rve{font-weight:700;color:var(--exp)}
+.sim-tip{border-radius:var(--r);padding:.75rem 1rem;margin-top:.85rem;font-size:12.5px;line-height:1.5}
+.tip-n{background:rgba(0,229,160,.07);border:1px solid rgba(0,229,160,.2);color:var(--green)}
+.tip-e{background:rgba(168,85,247,.07);border:1px solid rgba(168,85,247,.25);color:#c084fc}
+
+/* ── RADAR ── */
+.radar-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.85rem}
+.rc{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r2);padding:.9rem;transition:all .2s}
+.rc:hover{border-color:var(--border)}.rc.e:hover{border-color:var(--borderE)}
+.spark{display:flex;align-items:flex-end;gap:2px;height:26px;margin-top:.7rem}
+.sb{flex:1;border-radius:2px 2px 0 0;min-height:2px}
+.sbn{background:var(--neon2)}.sbn:last-child{background:var(--neon)}
+.sbe{background:#9333ea}.sbe:last-child{background:var(--exp)}
+.tt{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:700}
+.th{background:rgba(255,77,109,.1);color:#ff4d6d}
+.tr{background:rgba(245,166,35,.1);color:#f5a623}
+.tn{background:rgba(0,229,160,.1);color:#00e5a0}
+.abox{border-radius:var(--r2);padding:1.25rem;margin-top:1.25rem}
+.abox-n{background:rgba(245,166,35,.05);border:1px solid rgba(245,166,35,.2)}
+.abox-e{background:rgba(168,85,247,.05);border:1px solid rgba(168,85,247,.2)}
+.alert-item{display:flex;align-items:flex-start;gap:9px;padding:.5rem 0;border-bottom:1px solid rgba(245,166,35,.08);font-size:12.5px;color:var(--text2)}
+.alert-item:last-child{border-bottom:none}
+.alert-item.e{border-bottom-color:rgba(168,85,247,.08)}
+.adot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+
+/* ── INTEL ── */
+.nb{background:var(--bg2);border:1px solid var(--border2);color:var(--text2);padding:7px 11px;border-radius:8px;font-size:12px;cursor:pointer;text-align:left;transition:all .2s;width:100%}
+.nb:hover{color:var(--text)}.nb.act{background:var(--neon3);border-color:var(--neon);color:var(--neon);font-weight:700}
+.nb.acte{background:var(--exp3);border-color:var(--exp);color:var(--exp);font-weight:700}
+
+/* ── CHAT ── */
+.chat-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.chat-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);display:flex;flex-direction:column;height:440px}
+.chat-box.e{border-color:var(--borderE)}
+.chat-head{padding:.9rem 1.2rem;border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:.75rem}
+.cav{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;background:var(--neon3);border:1px solid var(--border)}
+.cav.e{background:var(--exp3);border-color:var(--borderE)}
+.cmsgs{flex:1;overflow-y:auto;padding:.9rem;display:flex;flex-direction:column;gap:.65rem}
+.msg{max-width:88%;padding:.65rem .9rem;border-radius:11px;font-size:12.5px;line-height:1.5}
+.msg.bot{background:var(--bg3);border:1px solid var(--border2);color:var(--text);align-self:flex-start;border-bottom-left-radius:2px}
+.msg.user{background:var(--neon);color:#080b12;align-self:flex-end;font-weight:600;border-bottom-right-radius:2px}
+.msg.user.e{background:var(--exp)}
+.msg.ld{color:var(--text2);font-style:italic}
+.chat-foot{padding:.65rem;border-top:1px solid var(--border2);display:flex;gap:6px}
+.cinp{flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:8px 12px;border-radius:20px;font-size:12.5px;transition:border .2s}
+.cinp:focus{outline:none;border-color:var(--neon)}
+.csend{background:var(--neon);border:none;color:#080b12;padding:8px 16px;border-radius:20px;cursor:pointer;font-size:12.5px;font-weight:700}
+.csend.e{background:var(--exp);color:#fff}
+.qtools{display:flex;flex-direction:column;gap:.6rem}
+.qt{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r2);padding:.8rem;cursor:pointer;transition:all .2s;display:flex;gap:.65rem;align-items:flex-start}
+.qt:hover{border-color:var(--neon);background:var(--bg3)}
+.qt.e:hover{border-color:var(--exp)}
+
+/* ── PLANS ── */
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:.9rem}
+.plan{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r2);padding:1.5rem;transition:all .2s;position:relative}
+.plan:hover{transform:translateY(-2px)}
+.plan.pn{border-color:var(--neon);background:var(--bg3)}
+.plan.pe{border-color:var(--exp);background:linear-gradient(135deg,var(--bg3),#0f0a1a)}
+.plan.pg{border-color:var(--gold);background:linear-gradient(135deg,var(--bg3),#150f05)}
+.plan.pc{background:linear-gradient(135deg,#0a1520,#100a1a)}
+.ptier{font-size:10px;font-weight:700;letter-spacing:.8px;color:var(--text2);margin-bottom:.55rem;text-transform:uppercase}
+.plan.pn .ptier{color:var(--neon)}.plan.pe .ptier{color:var(--exp)}.plan.pg .ptier{color:var(--gold2)}
+.pname{font-size:1.1rem;font-weight:800}
+.pprice{font-size:2rem;font-weight:900;letter-spacing:-1.5px;margin:.45rem 0}
+.pprice span{font-size:12px;color:var(--text2);font-weight:400}
+.plan.pn .pprice{color:var(--neon)}.plan.pe .pprice{color:var(--exp)}.plan.pg .pprice{color:var(--gold2)}
+.plan.pc .pprice{background:linear-gradient(90deg,var(--neon),var(--exp));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pdesc{font-size:11.5px;color:var(--text2);margin-bottom:1rem;line-height:1.5}
+.pfeats{list-style:none;display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.2rem}
+.pfeats li{font-size:12px;color:var(--text2);display:flex;gap:7px;align-items:flex-start}
+.pfeats li::before{content:"✓";color:var(--green);font-weight:700;flex-shrink:0;font-size:12px}
+.pfeats li.no::before{content:"—";color:var(--text3)}.pfeats li.no{color:var(--text3)}
+.pbtn{width:100%;padding:10px;border-radius:var(--r);font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .2s}
+.plan.pn .pbtn{background:var(--neon);color:#080b12}
+.plan.pe .pbtn{background:var(--exp);color:#fff}
+.plan.pg .pbtn{background:var(--gold);color:#080b12}
+.plan.pc .pbtn{background:linear-gradient(90deg,var(--neon),var(--exp));color:#080b12}
+.pbtn-g{background:var(--bg3);color:var(--text);border:1px solid var(--border2)}
+.pbtn-g:hover{border-color:var(--neon);color:var(--neon)}
+.ptag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;padding:2px 12px;border-radius:20px;white-space:nowrap}
+.ptag-n{background:var(--neon);color:#080b12}
+.ptag-e{background:var(--exp);color:#fff}
+.ptag-g{background:var(--gold);color:#080b12}
+.ptag-c{background:linear-gradient(90deg,var(--neon),var(--exp));color:#080b12}
+
+/* ── CONSULT / TESTI ── */
+.consult-card{background:linear-gradient(135deg,var(--bg3),#0d1a28);border:1px solid var(--neon);border-radius:var(--r2);padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.consult-card.e{border-color:var(--exp);background:linear-gradient(135deg,var(--bg3),#120c1f)}
+@media(max-width:640px){.consult-card{grid-template-columns:1fr}}
+.cbadge{background:var(--neon3);border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:700;color:var(--neon);display:inline-block;margin-bottom:.85rem}
+.cbadge.e{background:var(--exp3);border-color:var(--borderE);color:var(--exp)}
+.csteps{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.csteps li{font-size:12.5px;color:var(--text2);display:flex;align-items:flex-start;gap:9px}
+.snum-ic{width:20px;height:20px;background:var(--neon3);border:1px solid var(--border);border-radius:50%;font-size:10px;font-weight:700;color:var(--neon);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.snum-ic.e{background:var(--exp3);border-color:var(--borderE);color:var(--exp)}
+.cex{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:1.25rem}
+.cex h4{font-size:.82rem;font-weight:700;color:var(--text2);letter-spacing:.5px;margin-bottom:.85rem;text-transform:uppercase}
+.ex-row{display:flex;justify-content:space-between;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--border2);font-size:13px}
+.ex-row:last-child{border-bottom:none;font-weight:800;font-size:.95rem;padding-top:.6rem}
+.exv{font-weight:700;color:var(--neon)}
+.ex-row.gold .exv{color:var(--gold2);font-size:1.15rem}
+.ex-row.expe .exv{color:var(--exp);font-size:1.15rem}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1rem}
+.testi{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r2);padding:1.35rem;transition:all .2s}
+.testi:hover{border-color:var(--border)}
+.tav{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:var(--neon3);border:1px solid var(--border);color:var(--neon)}
+.tav.e{background:var(--exp3);border-color:var(--borderE);color:var(--exp)}
+.rtag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;color:var(--green);background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.25);margin-top:4px}
+
+/* ── INTEL ARBIT SVG ── */
+.match-card{background:linear-gradient(135deg,var(--bg3),#120c1f);border:1px solid var(--borderE);border-radius:var(--r2);padding:1.1rem}
+.score-ring{width:56px;height:56px;border-radius:50%;border:2.5px solid var(--exp);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:900;color:var(--exp);flex-shrink:0}
+.pbar{height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin:.3rem 0}
+.pbar-f{height:100%;background:linear-gradient(90deg,var(--exp),#c084fc);border-radius:3px}
+
+/* ── DOCS ── */
+.doc-section{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r2);padding:1.2rem;margin-bottom:.9rem}
+.doc-item{display:flex;align-items:flex-start;gap:.65rem;padding:.45rem 0;border-bottom:1px solid var(--border2);font-size:12.5px}
+.doc-item:last-child{border-bottom:none}
+.dchk{width:17px;height:17px;border-radius:4px;border:1px solid var(--exp);cursor:pointer;flex-shrink:0;margin-top:1px;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.dchk.done{background:var(--exp);border-color:var(--exp)}.dchk.done::after{content:"✓";font-size:10px;font-weight:700;color:#fff}
+
+/* ── TOOLS ── */
+.stabs{display:flex;gap:.5rem;margin-bottom:.9rem;flex-wrap:wrap}
+.stab{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border2);background:none;color:var(--text2);transition:all .2s}
+.stab.act{background:var(--bg3);color:var(--text);border-color:var(--border)}
+.mission{display:flex;align-items:center;gap:.8rem;padding:.7rem;background:var(--bg3);border-radius:10px;margin-bottom:.5rem;cursor:pointer;transition:all .2s}
+.mission:hover{background:var(--bg2);border:1px solid var(--border2)}
+.mission.done{opacity:.5}
+.mcheck{width:19px;height:19px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.mcheck.done{background:var(--green);border-color:var(--green)}
+
+/* ── CTA / FOOTER ── */
+.cta-box{background:linear-gradient(135deg,var(--bg3),#0d1a28);border:1px solid var(--border);border-radius:var(--r2);padding:3.5rem 2rem;text-align:center;max-width:1100px;margin:0 auto 3rem;position:relative;overflow:hidden}
+footer{background:var(--bg2);border-top:1px solid var(--border2);padding:2rem;text-align:center;color:var(--text2);font-size:12.5px}
+.flinks{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:.75rem}
+.flinks a{color:var(--text2);text-decoration:none;transition:color .2s}.flinks a:hover{color:var(--neon)}
+.fsoc{display:flex;justify-content:center;gap:.65rem;margin-bottom:.75rem}
+.fs{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);padding:5px 12px;border-radius:7px;font-size:11.5px;cursor:pointer;transition:all .2s}
+.fs:hover{border-color:var(--neon);color:var(--neon)}
+.divider{height:1px;background:var(--border2);max-width:1100px;margin:1rem auto}
+.mt1{margin-top:.9rem}.mt2{margin-top:1.5rem}
+.zone-import{background:rgba(0,212,255,.02);border:1px solid var(--border2);border-radius:var(--r2);padding:1.5rem;margin-bottom:1rem}
+.zone-export{background:rgba(168,85,247,.02);border:1px solid var(--borderE);border-radius:var(--r2);padding:1.5rem}
+.zh-n{border-left:3px solid var(--neon);padding-left:.85rem;margin-bottom:1.25rem}
+.zh-e{border-left:3px solid var(--exp);padding-left:.85rem;margin-bottom:1.25rem}
+.zh-n h2,.zh-e h2{font-size:1.2rem;font-weight:800;letter-spacing:-.3px}
+.zh-n p,.zh-e p{font-size:.82rem;color:var(--text2);margin-top:.2rem}
+</style>
+</head>
+<body>
+
+<!-- ── LANGUAGE OVERLAY ── -->
+<div id="lang-overlay">
+  <div class="lang-box">
+    <h2>Black<span>Port</span></h2>
+    <p id="lo-sub">Select your language / Selecione seu idioma</p>
+    <div class="lang-grid" id="lang-grid"></div>
+  </div>
+</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nlogo" onclick="go('home')">
+    <div class="nlogo-ic">
+      <svg viewBox="0 0 18 18" fill="none"><path d="M9 1L16 5V13L9 17L2 13V5L9 1Z" fill="#080b12"/><path d="M9 5L13 7V11L9 13L5 11V7L9 5Z" fill="#00d4ff"/></svg>
+    </div>
+    Black<span>Port</span>
+  </div>
+
+  <div class="nmenu">
+    <!-- HOME -->
+    <div class="nitem">
+      <button onclick="go('home')" id="nb-home">Home</button>
+    </div>
+
+    <!-- IMPORTAÇÃO -->
+    <div class="nitem">
+      <button id="nb-import">📦 <span id="nt-import">Importar</span> <span class="narr">▾</span></button>
+      <div class="ndrop">
+        <div class="dlink" onclick="go('import-suppliers')"><span class="dlink-ic">🌍</span><div><div style="font-weight:700" id="dd-sup">Fornecedores</div><div style="font-size:10.5px;color:var(--text2)">Base global verificada</div></div></div>
+        <div class="dlink" onclick="go('import-products')"><span class="dlink-ic">📦</span><div><div style="font-weight:700" id="dd-prod">Produtos Lucrativos</div><div style="font-size:10.5px;color:var(--text2)">Curadoria + margem alta</div></div></div>
+        <div class="dlink" onclick="go('import-sim')"><span class="dlink-ic">🧮</span><div><div style="font-weight:700" id="dd-sim">Simulador</div><div style="font-size:10.5px;color:var(--text2)">Impostos e margem real</div></div></div>
+        <div class="ndivider"></div>
+        <div class="dlink" onclick="go('import-radar')"><span class="dlink-ic">📡</span><div><div style="font-weight:700" id="dd-radar">Radar de Tendências</div><div style="font-size:10.5px;color:var(--text2)">O que está em alta agora</div></div></div>
+        <div class="dlink" onclick="go('import-ai')"><span class="dlink-ic">🧠</span><div><div style="font-weight:700" id="dd-ai">IA Import</div><div style="font-size:10.5px;color:var(--text2)">Especialista em importação</div></div></div>
+        <div class="ndivider"></div>
+        <div class="dlink" onclick="go('import-match')"><span class="dlink-ic">🎯</span><div><div style="font-weight:700">Match Import™</div><div style="font-size:10.5px;color:var(--text2)">País → Produto → Fornecedor</div></div></div>
+        <div class="dlink" onclick="go('intel-arb')"><span class="dlink-ic">🌐</span><div><div style="font-weight:700">Arbitragem Global</div><div style="font-size:10.5px;color:var(--text2)">Preço por país</div></div></div>
+        <div class="dlink" onclick="go('intel-timing')"><span class="dlink-ic">⏱</span><div><div style="font-weight:700">Timing de Compra</div><div style="font-size:10.5px;color:var(--text2)">Score do momento ideal</div></div></div>
+        <div class="dlink" onclick="go('intel-nicho-imp')"><span class="dlink-ic">🎯</span><div><div style="font-weight:700">Viabilidade de Nicho</div><div style="font-size:10.5px;color:var(--text2)">Score de oportunidade</div></div></div>
+      </div>
+    </div>
+
+    <!-- EXPORTAÇÃO -->
+    <div class="nitem">
+      <button id="nb-export">🚢 <span id="nt-export">Exportar</span> <span class="narr">▾</span></button>
+      <div class="ndrop edrop">
+        <div class="dlink" onclick="go('export-match')"><span class="dlink-ic">🎯</span><div><div style="font-weight:700" id="dd-match">Match Export™</div><div style="font-size:10.5px;color:var(--text2)">Produto → País → Comprador</div></div></div>
+        <div class="dlink" onclick="go('export-buyers')"><span class="dlink-ic">🏢</span><div><div style="font-weight:700" id="dd-buyers">Compradores</div><div style="font-size:10.5px;color:var(--text2)">Distribuidores globais</div></div></div>
+        <div class="dlink" onclick="go('export-calc')"><span class="dlink-ic">💰</span><div><div style="font-weight:700" id="dd-calc">Calculadora Export</div><div style="font-size:10.5px;color:var(--text2)">FOB, CIF e margem líquida</div></div></div>
+        <div class="ndivider"></div>
+        <div class="dlink" onclick="go('export-radar')"><span class="dlink-ic">🌍</span><div><div style="font-weight:700" id="dd-eradar">Radar Export</div><div style="font-size:10.5px;color:var(--text2)">Oportunidades globais</div></div></div>
+        <div class="dlink" onclick="go('export-ai')"><span class="dlink-ic">🧠</span><div><div style="font-weight:700" id="dd-eai">IA Export</div><div style="font-size:10.5px;color:var(--text2)">Especialista em exportação</div></div></div>
+        <div class="dlink" onclick="go('export-docs')"><span class="dlink-ic">📋</span><div><div style="font-weight:700" id="dd-docs">Documentação</div><div style="font-size:10.5px;color:var(--text2)">Checklist + Incoterms</div></div></div>
+      </div>
+    </div>
+
+    <!-- INTELIGÊNCIA -->
+    <div class="nitem">
+      <button id="nb-intel">🧬 <span id="nt-intel">Inteligência</span> <span class="narr">▾</span></button>
+      <div class="ndrop">
+        <div class="dlink" onclick="go('intel-arb')"><span class="dlink-ic">🌐</span><div><div style="font-weight:700">Arbitragem Global</div><div style="font-size:10.5px;color:var(--text2)">Preço por país</div></div></div>
+        <div class="dlink" onclick="go('intel-timing')"><span class="dlink-ic">⏱</span><div><div style="font-weight:700">Timing de Compra</div><div style="font-size:10.5px;color:var(--text2)">Score do momento ideal</div></div></div>
+        <div class="dlink" onclick="go('intel-nicho')"><span class="dlink-ic">🎯</span><div><div style="font-weight:700">Viabilidade de Nicho</div><div style="font-size:10.5px;color:var(--text2)">Score de oportunidade</div></div></div>
+      </div>
+    </div>
+
+    <!-- MAIS -->
+    <div class="nitem">
+      <button id="nb-more">⋯ <span id="nt-more">Mais</span> <span class="narr">▾</span></button>
+      <div class="ndrop">
+        <div class="dlink" onclick="go('plans')"><span class="dlink-ic">💎</span><div><div style="font-weight:700" id="dd-plans">Planos</div><div style="font-size:10.5px;color:var(--text2)">Import + Export</div></div></div>
+        <div class="dlink" onclick="go('affiliates')"><span class="dlink-ic">💼</span><div><div style="font-weight:700" id="dd-aff">Afiliados</div><div style="font-size:10.5px;color:var(--text2)">30% recorrente</div></div></div>
+        <div class="dlink" onclick="go('consulting')"><span class="dlink-ic">🤝</span><div><div style="font-weight:700" id="dd-cons">Consultoria</div><div style="font-size:10.5px;color:var(--text2)">Operamos para você</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nright">
+    <button class="btn-lang" id="lang-flag" onclick="document.getElementById('lang-overlay').style.display='flex'">🌐 PT</button>
+    <button class="btn-login" id="btn-login">Entrar</button>
+    <button class="btn-cta" onclick="go('plans')" id="btn-plans">Ver Planos</button>
+  </div>
+</nav>
+
+<!-- ══════════ HOME ══════════ -->
+<div class="pg on" id="pg-home">
+  <div class="hero-wrap">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-badge"><span class="bdot"></span><span id="h-badge">Plataforma #1 de Comércio Exterior Premium</span></div>
+      <h1 id="h-title">Importe. <span class="cn">Exporte.</span><br><span class="cg">Domine o mundo.</span></h1>
+      <p id="h-sub">A única plataforma que une importação inteligente e exportação premium. Fornecedores, compradores globais, simuladores e IA especialista — no seu idioma.</p>
+      <div class="hbtns">
+        <button class="btn-n" onclick="go('import-suppliers')" id="h-b1">📦 Importação</button>
+        <button class="btn-e" onclick="go('export-match')" id="h-b2">🚢 Exportação</button>
+        <button class="btn-g" onclick="go('consulting')" id="h-b3">🤝 Consultoria</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="snum cn">14k+</div><div class="slbl" id="hs1">Fornecedores globais</div></div>
+        <div><div class="snum ce">6.8k+</div><div class="slbl" id="hs2">Compradores internacionais</div></div>
+        <div><div class="snum cg">R$18M+</div><div class="slbl" id="hs3">Em operações gerenciadas</div></div>
+        <div><div class="snum" style="color:var(--green)">4.9★</div><div class="slbl" id="hs4">Avaliação média</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="feat-grid">
+      <div class="feat"><div class="feat-ic fic-n">🌍</div><h3 id="f1t">Fornecedores verificados</h3><p id="f1p">Base global com nota de risco, avaliação e link direto para cada fornecedor.</p></div>
+      <div class="feat"><div class="feat-ic fic-n">📦</div><h3 id="f2t">Produtos de alta margem</h3><p id="f2p">Curadoria diária dos produtos com maior potencial de lucro para revenda.</p></div>
+      <div class="feat"><div class="feat-ic fic-n">🧮</div><h3 id="f3t">Simulador completo</h3><p id="f3p">Calcule II, IPI, PIS, COFINS, ICMS e margem real antes de fechar qualquer pedido.</p></div>
+      <div class="feat"><div class="feat-ic fic-e">🎯</div><h3 id="f4t">Match Export™</h3><p id="f4p">Digite seu produto e encontre automaticamente os melhores países e compradores.</p></div>
+      <div class="feat"><div class="feat-ic fic-e">🧠</div><h3 id="f5t">IA Global Especialista</h3><p id="f5p">IA treinada em importação e exportação — responde no seu idioma.</p></div>
+      <div class="feat"><div class="feat-ic fic-e">🧬</div><h3 id="f6t">Inteligência exclusiva</h3><p id="f6p">Arbitragem global, timing de compra e viabilidade de nicho — inédito no Brasil.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div style="text-align:center;margin-bottom:1.75rem"><div class="stitle" id="tst-title">Resultados reais</div><div class="ssub" id="tst-sub">Importadores e exportadores que transformaram o negócio</div></div>
+    <div class="testi-grid">
+      <div class="testi"><div style="color:var(--gold2);font-size:12px;margin-bottom:.6rem">★★★★★</div><div style="font-size:13px;color:var(--text2);font-style:italic;margin-bottom:.85rem">"Em 4 meses passei de R$0 a R$120k/mês com importação. O radar me deu 3 semanas de vantagem."</div><div style="display:flex;align-items:center;gap:9px"><div class="tav">MA</div><div><div style="font-size:13px;font-weight:700">Marcos Albuquerque</div><div style="font-size:11px;color:var(--text2)">Importador · SP</div><div class="rtag">+R$120k/mês</div></div></div></div>
+      <div class="testi"><div style="color:var(--gold2);font-size:12px;margin-bottom:.6rem">★★★★★</div><div style="font-size:13px;color:var(--text2);font-style:italic;margin-bottom:.85rem">"Com o Match Export™ encontrei distribuidor na Alemanha. Primeiro pedido: €28.000 em 6 semanas."</div><div style="display:flex;align-items:center;gap:9px"><div class="tav e">CF</div><div><div style="font-size:13px;font-weight:700">Claudia Ferreira</div><div style="font-size:11px;color:var(--text2)">Exportadora · MG</div><div class="rtag">€28k no 1º pedido</div></div></div></div>
+      <div class="testi"><div style="color:var(--gold2);font-size:12px;margin-bottom:.6rem">★★★★★</div><div style="font-size:13px;color:var(--text2);font-style:italic;margin-bottom:.85rem">"O simulador salvou meu negócio. Antes eu calculava errado os impostos. Hoje minha margem é 340%."</div><div style="display:flex;align-items:center;gap:9px"><div class="tav">RF</div><div><div style="font-size:13px;font-weight:700">Rodrigo Fonseca</div><div style="font-size:11px;color:var(--text2)">Importador · AM</div><div class="rtag">340% de margem</div></div></div></div>
+    </div>
+  </div>
+
+  <div class="sec" id="planos-home">
+    <div style="text-align:center;margin-bottom:1.75rem"><div class="stitle" id="plan-title">Planos Import + Export</div><div class="ssub" id="plan-sub">Sem plano grátis. Somente para quem quer resultado de verdade.</div></div>
+    <div class="plans">
+      <div class="plan"><div class="ptier">● Start</div><div class="pname">Start</div><div class="pprice">R$297<span>/mês</span></div><div class="pdesc">Base para começar a importar ou exportar.</div><ul class="pfeats"><li>100 fornecedores/mês</li><li>Simulador básico</li><li>Radar limitado</li><li class="no">IA ilimitada</li><li class="no">Inteligência exclusiva</li></ul><button class="pbtn pbtn-g">Assinar Start</button></div>
+      <div class="plan pn"><div class="ptag ptag-n">POPULAR</div><div class="ptier">◆ Pro Import</div><div class="pname">Pro</div><div class="pprice">R$997<span>/mês</span></div><div class="pdesc">Importação completa com IA e produtos exclusivos.</div><ul class="pfeats"><li>Fornecedores ilimitados</li><li>Produtos premium</li><li>IA Import ilimitada</li><li>Radar + Inteligência</li><li>Simulador avançado</li><li class="no">Global Sales Export</li></ul><button class="pbtn">Assinar Pro</button></div>
+      <div class="plan pe"><div class="ptag ptag-e">POPULAR</div><div class="ptier">◆ Pro Export</div><div class="pname">Exportador</div><div class="pprice">R$1.497<span>/mês</span></div><div class="pdesc">Exportação completa com Match Export™ e compradores reais.</div><ul class="pfeats"><li>Match Export™ completo</li><li>Base de compradores globais</li><li>IA Export ilimitada</li><li>Radar oportunidades</li><li>Incoterms inteligente</li><li class="no">Leads premium</li></ul><button class="pbtn">Assinar Exportador</button></div>
+      <div class="plan pg"><div class="ptag ptag-g">ELITE</div><div class="ptier">★ Black</div><div class="pname">Black Full</div><div class="pprice">R$2.997<span>/mês</span></div><div class="pdesc">Import + Export + consultoria inclusa.</div><ul class="pfeats"><li>Tudo do Pro Import</li><li>Tudo do Pro Export</li><li>Lista VIP fornecedores</li><li>Leads premium exclusivos</li><li>WhatsApp direto</li><li>Consultoria inclusa</li></ul><button class="pbtn">Assinar Black</button></div>
+    </div>
+    <div style="text-align:center;margin-top:1.25rem;font-size:12.5px;color:var(--text2)">💳 Pagamento seguro · Cancele quando quiser · Suporte em português</div>
+  </div>
+
+  <div class="cta-box">
+    <h2 style="font-size:clamp(1.3rem,3.5vw,2rem);font-weight:900;margin-bottom:.5rem" id="cta-title">Pronto para dominar o comércio exterior?</h2>
+    <p style="color:var(--text2);margin-bottom:1.5rem" id="cta-sub">2.300+ operadores já escolheram o BlackPort.</p>
+    <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-n" onclick="go('import-suppliers')" id="cta-b1">Explorar importação</button>
+      <button class="btn-e" onclick="go('export-match')" id="cta-b2">Explorar exportação</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="flinks"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Blog</a><a href="#">Affiliates</a><a href="#">Support</a></div>
+    <div class="fsoc"><button class="fs">TikTok</button><button class="fs">Instagram</button><button class="fs">WhatsApp</button><button class="fs">YouTube</button></div>
+    <p>© 2026 BlackPort · Global Trade Platform · Import + Export</p>
+  </footer>
+</div>
+
+<!-- ══════════ IMPORT: SUPPLIERS ══════════ -->
+<div class="pg" id="pg-import-suppliers"><div class="sec">
+  <div class="sec-hdr"><div><div class="stitle">🌍 Fornecedores Internacionais</div><div class="ssub">Base verificada com nota de risco e oportunidade</div></div><span class="chip chip-n">14.200+ catalogados</span></div>
+  <div class="sbar">
+    <input type="text" id="sup-q" placeholder="Produto ou fornecedor..." oninput="filterSup()" style="flex:1;min-width:140px">
+    <select id="sup-p" onchange="filterSup()" style="min-width:110px"><option value="">País</option><option>China</option><option>Índia</option><option>Turquia</option><option>Coreia do Sul</option><option>Taiwan</option><option>Japão</option></select>
+    <select id="sup-c" onchange="filterSup()" style="min-width:110px"><option value="">Categoria</option><option>Eletrônicos</option><option>Moda</option><option>Casa</option><option>Beleza</option><option>Fitness</option></select>
+    <select id="sup-r" onchange="filterSup()" style="min-width:100px"><option value="">Risco</option><option value="low">Baixo</option><option value="med">Médio</option><option value="high">Alto</option></select>
+  </div>
+  <div class="grid-auto" id="sup-grid"></div>
+</div></div>
+
+<!-- ══════════ IMPORT: PRODUCTS ══════════ -->
+<div class="pg" id="pg-import-products"><div class="sec">
+  <div class="sec-hdr"><div><div class="stitle">📦 Produtos Lucrativos</div><div class="ssub">Curadoria diária — margem, tendência e score IA</div></div><span class="chip chip-n">Atualizado hoje</span></div>
+  <div class="sbar">
+    <input type="text" id="prod-q" placeholder="Buscar produto..." oninput="filterProd()" style="flex:1">
+    <select id="prod-c" onchange="filterProd()" style="min-width:130px"><option value="">Categorias</option><option>Eletrônicos</option><option>Beleza</option><option>Casa</option><option>Fitness</option><option>Moda</option></select>
+  </div>
+  <div class="grid-auto" id="prod-grid"></div>
+</div></div>
+
+<!-- ══════════ IMPORT: SIMULATOR ══════════ -->
+<div class="pg" id="pg-import-sim"><div class="sec">
+  <div class="sec-hdr"><div><div class="stitle">🧮 Simulador de Importação</div><div class="ssub">Calcule II, IPI, PIS, COFINS, ICMS e margem real</div></div></div>
+  <div class="two-col">
+    <div class="form-box">
+      <label class="lbl">Valor produto (USD)</label><input class="finp" type="number" id="sv" value="25" oninput="calcSim()">
+      <label class="lbl">Frete (USD)</label><input class="finp" type="number" id="sf" value="15" oninput="calcSim()">
+      <label class="lbl">Quantidade</label><input class="finp" type="number" id="sq" value="100" oninput="calcSim()">
+      <label class="lbl">Câmbio USD→BRL</label><input class="finp" type="number" id="sc" value="5.10" step="0.01" oninput="calcSim()">
+      <label class="lbl">Alíquota II</label>
+      <select class="finp" id="sa" onchange="calcSim()"><option value="0.60">Eletrônicos 60%</option><option value="0.40">Vestuário 40%</option><option value="0.35">Acessórios 35%</option><option value="0.20">Outros 20%</option></select>
+      <label class="lbl">Margem desejada (%)</label><input class="finp" type="number" id="sm" value="120" oninput="calcSim()">
+      <button class="btn-n mt2" style="width:100%;padding:11px" onclick="calcSim()">Calcular agora</button>
+    </div>
+    <div class="res-box" id="sim-res"></div>
+  </div>
+</div></div>
+
+<!-- ══════════ IMPORT: RADAR ══════════ -->
+<div class="pg" id="pg-import-radar"><div class="sec">
+  <div class="sec-hdr"><div><div class="stitle">📡 Radar de Tendências — Importação</div><div class="ssub">O que está em alta para importar e revender</div></div><span class="chip chip-n">Atualizado há 1h</span></div>
+  <div class="radar-wrap" id="rad-imp"></div>
+  <div class="abox abox-n">
+    <div style="font-weight:700;color:var(--amber);margin-bottom:.7rem;font-size:.88rem">⚡ Alertas desta semana</div>
+    <div id="alts-imp"></div>
+  </div>
+</div></div>
+
+<!-- ══════════ IMPORT: AI ══════════ -->
+<div class="pg" id="pg-import-ai"><div class="sec">
+  <div class="sec-hdr"><div><div class="stitle">🧠 IA Especialista — Importação</div><div class="ssub">Análise de fornecedores, impostos e oportunidades no seu idioma</div></div></div>
+  <div class="chat-wrap">
+    <div class="chat-box">
+      <div class="chat-head"><div class="cav">⚓</div><div><div style="font-size:.88rem;font-weight:700">BlackPort Import AI</div><div style="font-size:10.5px;color:var(--green)">● Online</div></div></div>
+      <div class="cmsgs" id="cm-imp"><div class="msg bot" id="ai-msg-imp">Olá! Sou especialista em importação da BlackPort. Como posso ajudar?</div></div>
+      <div class="chat-foot"><input class="cinp" id="ci-imp" placeholder="Pergunte sobre importação..." onkeydown="if(event.key==='Enter')sendMsg('imp')"><button class="csend" onclick="sendMsg('imp')">→</button></div>
+    </div>
+    <div class="qtools">
+      <div style="font-size:10px;font-weight:700;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:.3rem">Análises rápidas</div>
+      <div class="qt" onclick="qc('Top 5 produtos lucrativos para importar em 2026 com margem acima de 200%','imp')"><span>🏆</span><div><div style="font-size:.82rem;font-weight:700">Top 5 produtos 2026</div><div style="font-size:11px;color:var(--text2)">Margem +200%</div></div></div>
+      <div class="qt" onclick="qc('Como calcular II, IPI, PIS, COFINS e ICMS na importação? Exemplo com US$30','imp')"><span>🧮</span><div><div style="font-size:.82rem;font-weight:700">Calcular impostos</div><div style="font-size:11px;color:var(--text2)">Todos os tributos</div></div></div>
+      <div class="qt" onclick="qc('Como verificar se um fornecedor no Alibaba é confiável? Sinais de alerta','imp')"><span>🛡️</span><div><div style="font-size:.82rem;font-weight:700">Verificar fornecedor</div><div style="font-size:11px;color:var(--text2)">Proteção contra fraude</div></div></div>
+      <div class="qt" onclick="qc('Nichos de importação inexplorados e em alta em 2026','imp')"><span>📡</span><div><div style="font-size:.82rem;font-weight:700">Nichos inexplorados</div><div style="font-size:11px;color:var(--text2)">Oportunidades únicas</div></div></div>
+      <div class="qt" onclick="qc('Estratégia completa para importar e vender no Mercado Livre com 300% de margem','imp')"><span>🚀</span><div><div style="font-size:.82rem;font-weight:700">Estratégia de revenda</div><div style="font-size:11px;color:var(--text2)">Canal e precificação</div></div></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══════════ EXPORT: MATCH ══════════ -->
+<div class="pg" id="pg-export-match"><div class="sec">
+  <div class="sec-hdr"><div><div class="stitle" style="color:var(--exp)">🎯 Match Export™</div><div class="ssub">Digite seu produto — encontramos países e compradores automaticamente</div></div></div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1.25rem">
+    <input type="text" id="mq" class="inp inp-e" placeholder="Ex: café, cosméticos, calçados, mel, madeira..." style="flex:1;min-width:180px">
+    <button class="btn-e" onclick="runMatch()" style="padding:10px 22px">🎯 Match Export™</button>
+  </div>
+  <div id="match-res"></div>
+</div></div>
+
+<!-- ══════════ EXPORT: BUYERS ══════════ -->
+<div class="pg" id="pg-export-buyers"><div class="sec">
+  <div class="sec-hdr"><div><div class="stitle" style="color:var(--exp)">🏢 Compradores Internacionais</div><div class="ssub">Distribuidores e atacadistas prontos para comprar do Brasil</div></div><span class="chip chip-e">6.800+ empresas</span></div>
+  <div class="sbar">
+    <input type="text" id="bq" placeholder="Empresa ou produto..." oninput="filterBuyers()" style="flex:1;min-width:140px">
+    <select id="bp" onchange="filterBuyers()" style="min-width:120px"><option value="">País</option><option>Alemanha</option><option>EUA</option><option>Japão</option><option>Emirados Árabes</option><option>Portugal</option><option>China</option></select>
+    <select id="bseg" onchange="filterBuyers()" style="min-width:110px"><option value="">Segmento</option><option>Alimentos</option><option>Cosméticos</option><option>Têxtil</option><option>Móveis</option></select>
+  </div>
+  <div class="grid-auto" id="buy-grid"></div>
+</div></div>
+
+<!-- ══════════ EXPORT: CALC ══════════ -->
+<div class="pg" id="pg-export-calc"><div class="sec">
+  <div class="sec-hdr"><div><div class="stitle" style="color:var(--exp)">💰 Calculadora de Exportação</div><div class="ssub">FOB, CIF, frete, custos e margem líquida</div></div></div>
+  <div class="two-col">
+    <div class="form-box e">
+      <label class="lbl">Valor do produto (R$)</label><input class="finp" type="number" id="ev" value="50000" oninput="calcExp()">
+      <label class="lbl">Custo de produção (R$)</label><input class="finp" type="number" id="ecp" value="18000" oninput="calcExp()">
+      <label class="lbl">Frete internacional (R$)</label><input class="finp" type="number" id="ef" value="4500" oninput="calcExp()">
+      <label class="lbl">Seguro (% do valor)</label><input class="finp" type="number" id="es" value="0.5" step="0.1" oninput="calcExp()">
+      <label class="lbl">Câmbio R$/US$</label><input class="finp" type="number" id="ec" value="5.10" step="0.01" oninput="calcExp()">
+      <label class="lbl">Desp. operacionais (R$)</label><input class="finp" type="number" id="edo" value="2000" oninput="calcExp()">
+      <button class="btn-e mt2" style="width:100%;padding:11px" onclick="calcExp()">Calcular exportação</button>
+    </div>
+    <div class="res-box e" id="exp-res"></div>
+  </div>
+</div></div>
+
+<!-- ══════════ EXPORT: RADAR ══════════ -->
+<div class="pg" id="pg-export-radar"><div class="sec">
+  <div class="sec-hdr"><div><div class="stitle" style="color:var(--exp)">🌍 Radar de Oportunidades Export</div><div class="ssub">Produtos brasileiros em alta + países comprando mais</div></div><span class="chip chip-e">Atualizado hoje</span></div>
+  <div class="radar-wrap" id="rad-exp" style="margin-bottom:1rem"></div>
+  <div style="font-size:.88rem;font-weight:700;color:var(--exp);margin-bottom:.65rem">🌎 Países que mais compram do Brasil agora</div>
+  <div class="grid-auto" id="pais-rad" style="margin-bottom:1rem"></div>
+  <div class="abox abox-e">
+    <div style="font-weight:700;color:var(--exp);margin-bottom:.7rem;font-size:.88rem">🚀 Alertas de exportação desta semana</div>
+    <div id="alts-exp"></div>
+  </div>
+</div></div>
+
+<!-- ══════════ EXPORT: AI ══════════ -->
+<div class="pg" id="pg-export-ai"><div class="sec">
+  <div class="sec-hdr"><div><div class="stitle" style="color:var(--exp)">🧠 IA Especialista — Exportação</div><div class="ssub">Estratégias, documentação e compradores no seu idioma</div></div></div>
+  <div class="chat-wrap">
+    <div class="chat-box e">
+      <div class="chat-head"><div class="cav e">🚢</div><div><div style="font-size:.88rem;font-weight:700">BlackPort Export AI</div><div style="font-size:10.5px;color:var(--green)">● Online</div></div></div>
+      <div class="cmsgs" id="cm-exp"><div class="msg bot">Hello! I'm the BlackPort export specialist. I can help with markets, documentation, Incoterms and buyers. How can I help?</div></div>
+      <div class="chat-foot"><input class="cinp" id="ci-exp" placeholder="Ask about exporting..." onkeydown="if(event.key==='Enter')sendMsg('exp')"><button class="csend e" onclick="sendMsg('exp')">→</button></div>
+    </div>
+    <div class="qtools">
+      <div style="font-size:10px;font-weight:700;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:.3rem">Quick analysis</div>
+      <div class="qt e" onclick="qc('Best 5 countries to export Brazilian products to in 2026 with high demand','exp')"><span>🌍</span><div><div style="font-size:.82rem;font-weight:700">Top 5 markets 2026</div><div style="font-size:11px;color:var(--text2)">Best destinations by demand</div></div></div>
+      <div class="qt e" onclick="qc('Complete documentation checklist for exporting from Brazil. Include RE, DU-E, Invoice, Packing List.','exp')"><span>📋</span><div><div style="font-size:.82rem;font-weight:700">Documentation checklist</div><div style="font-size:11px;color:var(--text2)">RE, DU-E, Invoice...</div></div></div>
+      <div class="qt e" onclick="qc('Explain Incoterms FOB, CIF, DDP, EXW and when to use each for Brazilian exporters.','exp')"><span>⚖️</span><div><div style="font-size:.82rem;font-weight:700">Incoterms explained</div><div style="font-size:11px;color:var(--text2)">FOB, CIF, DDP, EXW</div></div></div>
+      <div class="qt e" onclick="qc('Emerging export niches for Brazilian products in 2026, still underexplored globally.','exp')"><span>💎</span><div><div style="font-size:.82rem;font-weight:700">Emerging niches</div><div style="font-size:11px;color:var(--text2)">Unexplored opportunities</div></div></div>
+      <div class="qt e" onclick="qc('How to find international buyers for Brazilian products? Practical step-by-step strategy.','exp')"><span>🤝</span><div><div style="font-size:.82rem;font-weight:700">Find buyers</div><div style="font-size:11px;color:var(--text2)">Step-by-step strategy</div></div></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══════════ EXPORT: DOCS + INCOTERMS ══════════ -->
+<div class="pg" id="pg-export-docs"><div class="sec">
+  <div class="sec-hdr"><div><div class="stitle" style="color:var(--exp)">📋 Documentação + Incoterms</div><div class="ssub">Checklist completo para exportar do Brasil</div></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem" class="two-col">
+    <div>
+      <div style="font-size:.9rem;font-weight:700;color:var(--exp);margin-bottom:.85rem">📁 Checklist de documentos</div>
+      <div id="docs-list"></div>
+      <div style="background:var(--bg2);border:1px solid var(--borderE);border-radius:var(--r2);padding:.85rem;margin-top:.75rem;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12.5px;color:var(--text2)">Progresso</span>
+        <span id="doc-prog" style="font-size:12.5px;font-weight:700;color:var(--exp)">0 / 10</span>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:.9rem;font-weight:700;color:var(--exp);margin-bottom:.85rem">⚖️ Incoterms Inteligente</div>
+      <div style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:.85rem">
+        <div style="font-size:10.5px;font-weight:700;color:var(--text2);text-transform:uppercase;margin-bottom:2px">Tipo de cliente</div>
+        <div style="display:flex;flex-direction:column;gap:4px" id="inco-cli">
+          <button class="nb acte" data-ig="cli" data-iv="ini" onclick="sI(this,'cli')">Iniciante — pouca experiência</button>
+          <button class="nb" data-ig="cli" data-iv="exp" onclick="sI(this,'cli')">Experiente — conhece o processo</button>
+          <button class="nb" data-ig="cli" data-iv="grd" onclick="sI(this,'cli')">Grande empresa — tem estrutura</button>
+        </div>
+        <div style="font-size:10.5px;font-weight:700;color:var(--text2);text-transform:uppercase;margin-top:.5rem;margin-bottom:2px">País destino</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <button class="nb acte" data-ig="dst" data-iv="eur" onclick="sI(this,'dst')">Europa / EUA</button>
+          <button class="nb" data-ig="dst" data-iv="lat" onclick="sI(this,'dst')">América Latina</button>
+          <button class="nb" data-ig="dst" data-iv="asi" onclick="sI(this,'dst')">Ásia / Oriente Médio</button>
+        </div>
+        <div style="font-size:10.5px;font-weight:700;color:var(--text2);text-transform:uppercase;margin-top:.5rem;margin-bottom:2px">Tipo de carga</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <button class="nb acte" data-ig="car" data-iv="gran" onclick="sI(this,'car')">Granel / container</button>
+          <button class="nb" data-ig="car" data-iv="aer" onclick="sI(this,'car')">Aérea / expresso</button>
+          <button class="nb" data-ig="car" data-iv="fra" onclick="sI(this,'car')">Alto valor / frágil</button>
+        </div>
+      </div>
+      <div id="inco-out" style="background:var(--bg3);border:1px solid var(--borderE);border-radius:var(--r2);padding:1.1rem"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══════════ INTEL: ARBITRAGEM ══════════ -->
+<div class="pg" id="pg-intel-arb"><div class="sec">
+  <div class="sec-hdr"><div><div class="stitle">🌐 Radar de Arbitragem Global</div><div class="ssub">Onde o produto custa menos vs. preço no Brasil</div></div></div>
+  <div style="margin-bottom:1rem">
+    <select id="arb-p" class="finp" onchange="renderArb()" style="max-width:220px"><option value="fone">Fone Bluetooth ANC</option><option value="massag">Massageador Facial LED</option><option value="proj">Mini Projetor HD</option><option value="watch">Smartwatch Ultra</option></select>
+  </div>
+  <div style="overflow-x:auto"><svg id="arb-svg" viewBox="0 0 720 240" style="width:100%;max-width:720px;display:block;margin:0 auto"></svg></div>
+  <div id="arb-tip" style="margin-top:.75rem;background:rgba(0,229,160,.07);border:1px solid rgba(0,229,160,.2);border-radius:var(--r);padding:.7rem .9rem;font-size:12.5px;color:var(--green)"></div>
+</div></div>
+
+<!-- ══════════ INTEL: TIMING ══════════ -->
+<div class="pg" id="pg-intel-timing"><div class="sec">
+  <div class="sec-hdr"><div><div class="stitle">⏱ Score de Timing de Compra</div><div class="ssub">Momento ideal para fechar pedidos de importação</div></div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-bottom:1.25rem">
+    <div><label style="font-size:11px;font-weight:700;color:var(--text2);display:block;margin-bottom:5px;text-transform:uppercase">Câmbio R$/US$ <span id="tc-v" style="color:var(--neon)">5.10</span></label><input type="range" id="tc" min="4.50" max="6.50" step="0.01" value="5.10" oninput="document.getElementById('tc-v').textContent=parseFloat(this.value).toFixed(2);calcTiming()" style="width:100%"></div>
+    <div><label style="font-size:11px;font-weight:700;color:var(--text2);display:block;margin-bottom:5px;text-transform:uppercase">Demanda sazonal <span id="ts-v" style="color:var(--neon)">65%</span></label><input type="range" id="ts" min="0" max="100" value="65" oninput="document.getElementById('ts-v').textContent=this.value+'%';calcTiming()" style="width:100%"></div>
+    <div><label style="font-size:11px;font-weight:700;color:var(--text2);display:block;margin-bottom:5px;text-transform:uppercase">Estoque global <span id="te-v" style="color:var(--neon)">70%</span></label><input type="range" id="te" min="0" max="100" value="70" oninput="document.getElementById('te-v').textContent=this.value+'%';calcTiming()" style="width:100%"></div>
+    <div><label style="font-size:11px;font-weight:700;color:var(--text2);display:block;margin-bottom:5px;text-transform:uppercase">Tendência preço <span id="tp-v" style="color:var(--neon)">Estável</span></label><input type="range" id="tp" min="0" max="100" value="50" oninput="tpL();calcTiming()" style="width:100%"></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:1.75rem;flex-wrap:wrap">
+    <svg viewBox="0 0 180 100" style="width:155px;height:88px;flex-shrink:0">
+      <path d="M10 90 A80 80 0 0 1 170 90" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="16" stroke-linecap="round"/>
+      <path id="garc" d="M10 90 A80 80 0 0 1 170 90" fill="none" stroke="#00d4ff" stroke-width="16" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="125.6"/>
+      <text x="90" y="84" text-anchor="middle" font-size="26" font-weight="900" fill="#00d4ff" id="gnum">50</text>
+      <text x="90" y="97" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.35)">SCORE</text>
+    </svg>
+    <div style="flex:1;min-width:180px">
+      <div id="t-lbl" style="font-size:1rem;font-weight:800;margin-bottom:.35rem"></div>
+      <div id="t-desc" style="font-size:12.5px;color:var(--text2);line-height:1.6;margin-bottom:.6rem"></div>
+      <div id="t-bars" style="display:flex;flex-direction:column;gap:.35rem"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══════════ INTEL: NICHO ══════════ -->
+<div class="pg" id="pg-intel-nicho"><div class="sec">
+  <div class="sec-hdr"><div><div class="stitle">🎯 Viabilidade de Nicho</div><div class="ssub">Cruze 4 fatores e descubra se vale entrar no mercado</div></div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.85rem;margin-bottom:1.25rem">
+    <div><div style="font-size:10.5px;font-weight:700;color:var(--text2);margin-bottom:5px;text-transform:uppercase">Saturação</div><div style="display:flex;flex-direction:column;gap:4px"><button class="nb act" data-g="sat" data-v="90" onclick="selN(this,'sat')">Alta</button><button class="nb" data-g="sat" data-v="50" onclick="selN(this,'sat')">Média</button><button class="nb" data-g="sat" data-v="10" onclick="selN(this,'sat')">Baixa</button></div></div>
+    <div><div style="font-size:10.5px;font-weight:700;color:var(--text2);margin-bottom:5px;text-transform:uppercase">Tendência</div><div style="display:flex;flex-direction:column;gap:4px"><button class="nb" data-g="tend" data-v="90" onclick="selN(this,'tend')">Explosiva</button><button class="nb act" data-g="tend" data-v="60" onclick="selN(this,'tend')">Crescendo</button><button class="nb" data-g="tend" data-v="20" onclick="selN(this,'tend')">Estável</button></div></div>
+    <div><div style="font-size:10.5px;font-weight:700;color:var(--text2);margin-bottom:5px;text-transform:uppercase">Barreira</div><div style="display:flex;flex-direction:column;gap:4px"><button class="nb" data-g="barr" data-v="10" onclick="selN(this,'barr')">Alta</button><button class="nb act" data-g="barr" data-v="50" onclick="selN(this,'barr')">Média</button><button class="nb" data-g="barr" data-v="90" onclick="selN(this,'barr')">Baixa</button></div></div>
+    <div><div style="font-size:10.5px;font-weight:700;color:var(--text2);margin-bottom:5px;text-transform:uppercase">Margem</div><div style="display:flex;flex-direction:column;gap:4px"><button class="nb" data-g="marg" data-v="90" onclick="selN(this,'marg')">+200%</button><button class="nb act" data-g="marg" data-v="60" onclick="selN(this,'marg')">100–200%</button><button class="nb" data-g="marg" data-v="25" onclick="selN(this,'marg')">-100%</button></div></div>
+  </div>
+  <div id="nicho-out" style="background:var(--bg3);border:1px solid var(--borderE);border-radius:var(--r2);padding:1.25rem"></div>
+  <div style="display:flex;gap:8px;margin-top:.9rem;flex-wrap:wrap">
+    <button class="btn-e" style="font-size:12.5px;padding:9px 18px" onclick="nichoAI()">Analisar com IA Export →</button>
+    <button class="btn-g" style="font-size:12.5px;padding:9px 18px" onclick="go('import-sim')">Simular importação →</button>
+  </div>
+</div></div>
+
+<!-- ══════════ PLANS ══════════ -->
+<div class="pg" id="pg-plans"><div class="sec">
+  <div style="text-align:center;margin-bottom:2rem"><div class="stitle">💎 Planos Import + Export</div><div class="ssub">Sem plano grátis. Somente para quem quer resultado real.</div></div>
+  <div style="background:rgba(0,212,255,.02);border:1px solid var(--border2);border-radius:var(--r2);padding:1.5rem;margin-bottom:1.5rem">
+    <div style="font-size:.9rem;font-weight:700;margin-bottom:1rem;border-left:3px solid var(--neon);padding-left:.75rem">📦 Planos de Importação</div>
+    <div class="plans">
+      <div class="plan"><div class="ptier">● Start Import</div><div class="pname">Start</div><div class="pprice">R$297<span>/mês</span></div><div class="pdesc">Base para começar a importar.</div><ul class="pfeats"><li>100 fornecedores/mês</li><li>Simulador básico</li><li>Radar limitado</li><li class="no">IA ilimitada</li><li class="no">Inteligência exclusiva</li></ul><button class="pbtn pbtn-g">Assinar Start</button></div>
+      <div class="plan pn"><div class="ptag ptag-n">POPULAR</div><div class="ptier">◆ Pro Import</div><div class="pname">Pro</div><div class="pprice">R$997<span>/mês</span></div><div class="pdesc">Importação completa com IA e produtos exclusivos.</div><ul class="pfeats"><li>Fornecedores ilimitados</li><li>Produtos premium</li><li>IA Import ilimitada</li><li>Radar + Inteligência</li><li>Simulador avançado</li><li class="no">Global Sales Export</li></ul><button class="pbtn">Assinar Pro</button></div>
+      <div class="plan pg"><div class="ptag ptag-g">ELITE</div><div class="ptier">★ Black Import</div><div class="pname">Black</div><div class="pprice">R$2.997<span>/mês</span></div><div class="pdesc">O máximo para importadores de alto volume.</div><ul class="pfeats"><li>Tudo do Pro</li><li>Lista VIP fornecedores</li><li>Alertas prioritários</li><li>WhatsApp direto</li><li>Consultoria import inclusa</li></ul><button class="pbtn">Assinar Black</button></div>
+    </div>
+  </div>
+  <div style="background:rgba(168,85,247,.02);border:1px solid var(--borderE);border-radius:var(--r2);padding:1.5rem;margin-bottom:1.5rem">
+    <div style="font-size:.9rem;font-weight:700;margin-bottom:1rem;border-left:3px solid var(--exp);padding-left:.75rem;color:var(--exp)">🚢 Planos de Exportação</div>
+    <div class="plans">
+      <div class="plan"><div class="ptier">● Start Export</div><div class="pname">Start</div><div class="pprice">R$297<span>/mês</span></div><div class="pdesc">Primeiros passos na exportação.</div><ul class="pfeats"><li>Radar básico de países</li><li>Calculadora FOB/CIF</li><li>Docs checklist</li><li class="no">Match Export™</li><li class="no">Leads internacionais</li></ul><button class="pbtn pbtn-g">Assinar Start</button></div>
+      <div class="plan pe"><div class="ptag ptag-e">POPULAR</div><div class="ptier">◆ Pro Export</div><div class="pname">Pro</div><div class="pprice">R$1.497<span>/mês</span></div><div class="pdesc">Exportação completa com Match Export™.</div><ul class="pfeats"><li>Match Export™ completo</li><li>Base compradores globais</li><li>IA Export ilimitada</li><li>Radar oportunidades</li><li>Incoterms inteligente</li><li class="no">Leads premium</li></ul><button class="pbtn">Assinar Pro</button></div>
+      <div class="plan" style="border-color:var(--exp)"><div class="ptag ptag-e">ELITE</div><div class="ptier">★ Black Export</div><div class="pname">Black</div><div class="pprice" style="color:var(--exp)">R$2.997<span>/mês</span></div><div class="pdesc">O máximo para exportadores.</div><ul class="pfeats"><li>Tudo do Pro Export</li><li>Leads premium exclusivos</li><li>Alertas antecipados</li><li>WhatsApp direto</li><li>Consultoria export inclusa</li></ul><button class="pbtn" style="background:var(--exp);color:#fff">Assinar Black</button></div>
+    </div>
+  </div>
+  <div style="background:linear-gradient(135deg,rgba(0,212,255,.03),rgba(168,85,247,.03));border:1px solid var(--border);border-radius:var(--r2);padding:1.5rem;text-align:center">
+    <div class="chip chip-g" style="margin-bottom:.75rem">⚡ PLANO CONJUNTO</div>
+    <div style="font-size:1.2rem;font-weight:900;margin-bottom:.3rem">Import <span class="cn">+</span> Export <span class="ce">Full Black</span></div>
+    <div style="font-size:.82rem;color:var(--text2);margin-bottom:1.25rem">Tudo do Black Import + Black Export + Gestor dedicado + Relatórios mensais</div>
+    <div style="font-size:2rem;font-weight:900;background:linear-gradient(90deg,var(--neon),var(--exp));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1rem">R$4.997<span style="font-size:13px;color:var(--text2);font-weight:400;-webkit-text-fill-color:var(--text2)">/mês</span></div>
+    <button style="background:linear-gradient(90deg,var(--neon),var(--exp));color:#080b12;border:none;padding:11px 28px;border-radius:var(--r);font-size:14px;font-weight:700;cursor:pointer">Assinar Full Black</button>
+  </div>
+  <div style="text-align:center;margin-top:1.25rem;font-size:12.5px;color:var(--text2)">💳 Pagamento seguro · Cancele quando quiser · Suporte em português</div>
+</div></div>
+
+<!-- ══════════ AFFILIATES ══════════ -->
+<div class="pg" id="pg-affiliates"><div class="sec">
+  <div style="text-align:center;max-width:560px;margin:0 auto 2rem">
+    <div class="chip chip-g" style="margin-bottom:.75rem">💼 PROGRAMA DE AFILIADOS</div>
+    <div class="stitle">Venda BlackPort. Fature todo mês.</div>
+    <div class="ssub mt1">30% de comissão recorrente em todos os planos — Import + Export</div>
+  </div>
+  <div class="plans" style="margin-bottom:2rem">
+    <div class="plan"><div class="ptier">Start</div><div class="pname">R$297/mês</div><div style="background:var(--bg3);border-radius:9px;padding:.75rem;text-align:center;margin:.6rem 0"><div style="font-size:10px;color:var(--text2);text-transform:uppercase">Comissão</div><div style="font-size:1.7rem;font-weight:900;color:var(--green)">R$89<span style="font-size:11px;font-weight:400;color:var(--text2)">/mês</span></div></div><ul class="pfeats"><li>10 clientes = R$890/mês</li></ul></div>
+    <div class="plan pn"><div class="ptier">Pro Import</div><div class="pname">R$997/mês</div><div style="background:rgba(0,212,255,.08);border:1px solid var(--border);border-radius:9px;padding:.75rem;text-align:center;margin:.6rem 0"><div style="font-size:10px;color:var(--text2);text-transform:uppercase">Comissão</div><div style="font-size:1.7rem;font-weight:900;color:var(--neon)">R$299<span style="font-size:11px;font-weight:400;color:var(--text2)">/mês</span></div></div><ul class="pfeats"><li>10 clientes = R$2.990/mês</li></ul></div>
+    <div class="plan pe"><div class="ptier">Pro Export</div><div class="pname">R$1.497/mês</div><div style="background:var(--exp3);border:1px solid var(--borderE);border-radius:9px;padding:.75rem;text-align:center;margin:.6rem 0"><div style="font-size:10px;color:var(--text2);text-transform:uppercase">Comissão</div><div style="font-size:1.7rem;font-weight:900;color:var(--exp)">R$449<span style="font-size:11px;font-weight:400;color:var(--text2)">/mês</span></div></div><ul class="pfeats"><li>10 clientes = R$4.490/mês</li></ul></div>
+    <div class="plan pg"><div class="ptier">Black / Full</div><div class="pname">R$4.997/mês</div><div style="background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25);border-radius:9px;padding:.75rem;text-align:center;margin:.6rem 0"><div style="font-size:10px;color:var(--text2);text-transform:uppercase">Comissão</div><div style="font-size:1.7rem;font-weight:900;color:var(--gold2)">R$1.499<span style="font-size:11px;font-weight:400;color:var(--text2)">/mês</span></div></div><ul class="pfeats"><li>5 clientes = R$7.495/mês</li></ul></div>
+  </div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:1.75rem;max-width:520px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:1.25rem"><div style="font-size:1.1rem;font-weight:800">Cadastro de Afiliado</div><div style="font-size:12px;color:var(--text2)">Resposta em até 24h</div></div>
+    <label class="lbl">Nome completo</label><input class="finp" type="text" id="af-n" placeholder="Seu nome">
+    <label class="lbl">E-mail</label><input class="finp" type="email" id="af-e" placeholder="seu@email.com">
+    <label class="lbl">WhatsApp</label><input class="finp" type="text" id="af-w" placeholder="(11) 99999-9999">
+    <label class="lbl">Canal principal</label>
+    <select class="finp" id="af-c"><option value="">Selecione...</option><option>TikTok</option><option>Instagram</option><option>YouTube</option><option>WhatsApp/Grupos</option><option>Blog/SEO</option><option>Tráfego pago</option></select>
+    <button class="btn-n mt2" style="width:100%;padding:11px" onclick="afCad()">Enviar cadastro →</button>
+  </div>
+</div></div>
+
+<!-- ══════════ CONSULTING ══════════ -->
+<div class="pg" id="pg-consulting"><div class="sec">
+  <div style="text-align:center;max-width:580px;margin:0 auto 2rem">
+    <div class="chip chip-n" style="margin-bottom:.75rem">🤝 CONSULTORIA EXECUTIVA</div>
+    <div class="stitle" style="font-size:1.6rem">Nós operamos. <span class="cn">Você lucra.</span></div>
+    <div class="ssub mt1">Importação ou exportação gerenciada do início ao fim. Taxa percentual sobre o valor da operação.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem" class="two-col">
+    <div class="consult-card">
+      <div>
+        <div class="cbadge">📦 IMPORT</div>
+        <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:.65rem">Importamos <span class="cn">para você</span></h3>
+        <ul class="csteps">
+          <li><div class="snum-ic">1</div>Sourcing e validação do fornecedor</li>
+          <li><div class="snum-ic">2</div>Negociação de preço e condições</li>
+          <li><div class="snum-ic">3</div>Logística, DI e desembaraço</li>
+          <li><div class="snum-ic">4</div>Relatório de custo e margem</li>
+        </ul>
+        <button class="btn-n mt2" style="width:100%;padding:10px" onclick="alert('WhatsApp: (11) 99999-0000')">Solicitar consultoria import →</button>
+      </div>
+      <div class="cex">
+        <h4>Exemplo</h4>
+        <div class="ex-row"><span>Valor importado</span><span class="exv">R$50.000</span></div>
+        <div class="ex-row"><span>Taxa BlackPort</span><span class="exv">Sob consulta</span></div>
+        <div class="ex-row"><span>Impostos est.</span><span class="exv">R$12.000</span></div>
+        <div class="ex-row gold"><span>Revenda est.</span><span class="exv">R$190k+</span></div>
+      </div>
+    </div>
+    <div class="consult-card e">
+      <div>
+        <div class="cbadge e">🚢 EXPORT</div>
+        <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:.65rem">Exportamos <span class="ce">para você</span></h3>
+        <ul class="csteps">
+          <li><div class="snum-ic e">1</div>Identificamos os melhores mercados</li>
+          <li><div class="snum-ic e">2</div>Conectamos com compradores reais</li>
+          <li><div class="snum-ic e">3</div>Negociação, contrato e documentação</li>
+          <li><div class="snum-ic e">4</div>Embarque, entrega e relatório</li>
+        </ul>
+        <button class="btn-e mt2" style="width:100%;padding:10px" onclick="alert('WhatsApp: (11) 99999-0000')">Solicitar consultoria export →</button>
+      </div>
+      <div class="cex" style="border-color:var(--borderE)">
+        <h4>Exemplo</h4>
+        <div class="ex-row"><span>Produto exportado</span><span class="exv">R$80.000</span></div>
+        <div class="ex-row"><span>Taxa BlackPort</span><span class="exv">Sob consulta</span></div>
+        <div class="ex-row"><span>Custos oper.</span><span class="exv">R$8.000</span></div>
+        <div class="ex-row expe"><span>Receita est.</span><span class="exv">R$230k+</span></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<script>
+// ══════════════════════════════════════════
+// LANGUAGE SYSTEM
+// ══════════════════════════════════════════
+const LANGS=[
+  {code:'pt',flag:'🇧🇷',name:'Português',native:'Brasil'},
+  {code:'en',flag:'🇺🇸',name:'English',native:'United States'},
+  {code:'es',flag:'🇪🇸',name:'Español',native:'España / LATAM'},
+  {code:'zh',flag:'🇨🇳',name:'中文',native:'中国'},
+  {code:'ar',flag:'🇦🇪',name:'العربية',native:'الإمارات'},
+  {code:'de',flag:'🇩🇪',name:'Deutsch',native:'Deutschland'},
+  {code:'ja',flag:'🇯🇵',name:'日本語',native:'日本'},
+  {code:'fr',flag:'🇫🇷',name:'Français',native:'France'},
+  {code:'it',flag:'🇮🇹',name:'Italiano',native:'Italia'},
+  {code:'ko',flag:'🇰🇷',name:'한국어',native:'대한민국'},
+  {code:'tr',flag:'🇹🇷',name:'Türkçe',native:'Türkiye'},
+  {code:'ru',flag:'🇷🇺',name:'Русский',native:'Россия'},
+  {code:'hi',flag:'🇮🇳',name:'हिन्दी',native:'भारत'},
+  {code:'nl',flag:'🇳🇱',name:'Nederlands',native:'Nederland'},
+  {code:'pl',flag:'🇵🇱',name:'Polski',native:'Polska'},
+  {code:'vi',flag:'🇻🇳',name:'Tiếng Việt',native:'Việt Nam'},
+];
+
+const T={
+  pt:{
+    'nav-i':'Importar','nav-e':'Exportar','nav-int':'Inteligência','nav-m':'Mais',
+    'btn-login':'Entrar','btn-plans':'Ver Planos',
+    'h-badge':'Plataforma #1 de Comércio Exterior Premium',
+    'h-title':'Importe. <span class="cn">Exporte.</span><br><span class="cg">Domine o mundo.</span>',
+    'h-sub':'A única plataforma que une importação inteligente e exportação premium. Fornecedores, compradores globais, simuladores e IA especialista — no seu idioma.',
+    'h-b1':'📦 Importação','h-b2':'🚢 Exportação','h-b3':'🤝 Consultoria',
+    'hs1':'Fornecedores globais','hs2':'Compradores internacionais','hs3':'Em operações gerenciadas','hs4':'Avaliação média',
+    'f1t':'Fornecedores verificados','f1p':'Base global com nota de risco e link direto.','f2t':'Produtos de alta margem','f2p':'Curadoria diária dos produtos mais lucrativos.','f3t':'Simulador completo','f3p':'Calcule impostos e margem real antes de fechar.','f4t':'Match Export™','f4p':'Produto + País + Comprador — automaticamente.','f5t':'IA Global Especialista','f5p':'IA no seu idioma para importação e exportação.','f6t':'Inteligência exclusiva','f6p':'Arbitragem global, timing e viabilidade de nicho.',
+    'tst-title':'Resultados reais','tst-sub':'Importadores e exportadores que transformaram o negócio',
+    'plan-title':'Planos Import + Export','plan-sub':'Sem plano grátis. Somente para quem quer resultado de verdade.',
+    'cta-title':'Pronto para dominar o comércio exterior?','cta-sub':'2.300+ operadores já escolheram o BlackPort.','cta-b1':'Explorar importação','cta-b2':'Explorar exportação',
+    'ai-msg-imp':'Olá! Sou especialista em importação da BlackPort. Como posso ajudar?',
+    'dd-sup':'Fornecedores','dd-prod':'Produtos Lucrativos','dd-sim':'Simulador','dd-radar':'Radar de Tendências','dd-ai':'IA Import',
+    'dd-match':'Match Export™','dd-buyers':'Compradores','dd-calc':'Calculadora Export','dd-eradar':'Radar Export','dd-eai':'IA Export','dd-docs':'Documentação',
+    'dd-plans':'Planos','dd-aff':'Afiliados','dd-cons':'Consultoria',
+  },
+  en:{
+    'nav-i':'Import','nav-e':'Export','nav-int':'Intelligence','nav-m':'More',
+    'btn-login':'Login','btn-plans':'See Plans',
+    'h-badge':'#1 Premium Global Trade Platform',
+    'h-title':'Import. <span class="cn">Export.</span><br><span class="cg">Dominate the world.</span>',
+    'h-sub':'The only platform uniting smart importing and premium exporting. Verified suppliers, global buyers, simulators and specialized AI — in your language.',
+    'h-b1':'📦 Importing','h-b2':'🚢 Exporting','h-b3':'🤝 Consulting',
+    'hs1':'Global suppliers','hs2':'International buyers','hs3':'In managed operations','hs4':'Average rating',
+    'f1t':'Verified suppliers','f1p':'Global database with risk scores and direct links.','f2t':'High-margin products','f2p':'Daily curation of the most profitable products.','f3t':'Full simulator','f3p':'Calculate all taxes and real margin before any order.','f4t':'Match Export™','f4p':'Product + Country + Buyer — automatically.','f5t':'Global AI Specialist','f5p':'AI in your language for importing and exporting.','f6t':'Exclusive intelligence','f6p':'Global arbitrage, buy timing and niche viability.',
+    'tst-title':'Real results','tst-sub':'Importers and exporters who transformed their business',
+    'plan-title':'Import + Export Plans','plan-sub':'No free plan. Only for those who want real results.',
+    'cta-title':'Ready to dominate global trade?','cta-sub':'2,300+ operators already chose BlackPort.','cta-b1':'Explore importing','cta-b2':'Explore exporting',
+    'ai-msg-imp':'Hello! I\'m the BlackPort import specialist. How can I help you?',
+    'dd-sup':'Suppliers','dd-prod':'Profitable Products','dd-sim':'Simulator','dd-radar':'Trend Radar','dd-ai':'Import AI',
+    'dd-match':'Match Export™','dd-buyers':'Buyers','dd-calc':'Export Calculator','dd-eradar':'Export Radar','dd-eai':'Export AI','dd-docs':'Documentation',
+    'dd-plans':'Plans','dd-aff':'Affiliates','dd-cons':'Consulting',
+  },
+  es:{
+    'nav-i':'Importar','nav-e':'Exportar','nav-int':'Inteligencia','nav-m':'Más',
+    'btn-login':'Entrar','btn-plans':'Ver Planes',
+    'h-badge':'Plataforma #1 de Comercio Exterior Premium',
+    'h-title':'Importa. <span class="cn">Exporta.</span><br><span class="cg">Domina el mundo.</span>',
+    'h-sub':'La única plataforma que une importación inteligente y exportación premium. Proveedores, compradores globales, simuladores e IA especialista — en tu idioma.',
+    'h-b1':'📦 Importación','h-b2':'🚢 Exportación','h-b3':'🤝 Consultoría',
+    'hs1':'Proveedores globales','hs2':'Compradores internacionales','hs3':'En operaciones gestionadas','hs4':'Calificación media',
+    'f1t':'Proveedores verificados','f1p':'Base global con puntuación de riesgo y enlaces directos.','f2t':'Productos de alto margen','f2p':'Curación diaria de los productos más rentables.','f3t':'Simulador completo','f3p':'Calcula impuestos y margen real antes de cerrar.','f4t':'Match Export™','f4p':'Producto + País + Comprador — automáticamente.','f5t':'IA Global Especialista','f5p':'IA en tu idioma para importación y exportación.','f6t':'Inteligencia exclusiva','f6p':'Arbitraje global, timing y viabilidad de nicho.',
+    'tst-title':'Resultados reales','tst-sub':'Importadores y exportadores que transformaron su negocio',
+    'plan-title':'Planes Import + Export','plan-sub':'Sin plan gratis. Solo para quienes quieren resultados reales.',
+    'cta-title':'¿Listo para dominar el comercio exterior?','cta-sub':'2.300+ operadores ya eligieron BlackPort.','cta-b1':'Explorar importación','cta-b2':'Explorar exportación',
+    'ai-msg-imp':'¡Hola! Soy el especialista en importación de BlackPort. ¿Cómo puedo ayudarte?',
+    'dd-sup':'Proveedores','dd-prod':'Productos Rentables','dd-sim':'Simulador','dd-radar':'Radar de Tendencias','dd-ai':'IA Importación',
+    'dd-match':'Match Export™','dd-buyers':'Compradores','dd-calc':'Calculadora Export','dd-eradar':'Radar Export','dd-eai':'IA Exportación','dd-docs':'Documentación',
+    'dd-plans':'Planes','dd-aff':'Afiliados','dd-cons':'Consultoría',
+  },
+  zh:{
+    'nav-i':'进口','nav-e':'出口','nav-int':'情报','nav-m':'更多',
+    'btn-login':'登录','btn-plans':'查看方案',
+    'h-badge':'#1 优质全球贸易平台',
+    'h-title':'进口。<span class="cn">出口。</span><br><span class="cg">主导世界。</span>',
+    'h-sub':'唯一将智能进口和优质出口结合的平台。经过验证的供应商、全球买家、模拟器和专业AI — 以您的语言。',
+    'h-b1':'📦 进口','h-b2':'🚢 出口','h-b3':'🤝 咨询',
+    'hs1':'全球供应商','hs2':'国际买家','hs3':'管理中的操作','hs4':'平均评分',
+    'f1t':'经过验证的供应商','f1p':'全球数据库，含风险评分和直接链接。','f2t':'高利润产品','f2p':'每日精选最具盈利潜力的产品。','f3t':'完整模拟器','f3p':'下单前计算所有税款和真实利润率。','f4t':'Match Export™','f4p':'产品+国家+买家 — 自动匹配。','f5t':'全球AI专家','f5p':'用您语言的进出口AI助手。','f6t':'独家情报','f6p':'全球套利、购买时机和利基可行性。',
+    'tst-title':'真实成果','tst-sub':'改变业务的进口商和出口商',
+    'plan-title':'进出口方案','plan-sub':'无免费方案。仅面向追求真实成果的人。',
+    'cta-title':'准备好主导全球贸易了吗？','cta-sub':'已有2300多家运营商选择BlackPort。','cta-b1':'探索进口','cta-b2':'探索出口',
+    'ai-msg-imp':'你好！我是BlackPort的进口专家。我能帮助您什么？',
+    'dd-sup':'供应商','dd-prod':'盈利产品','dd-sim':'模拟器','dd-radar':'趋势雷达','dd-ai':'进口AI',
+    'dd-match':'Match Export™','dd-buyers':'买家','dd-calc':'出口计算器','dd-eradar':'出口雷达','dd-eai':'出口AI','dd-docs':'文件',
+    'dd-plans':'方案','dd-aff':'联盟','dd-cons':'咨询',
+  },
+  ar:{
+    'nav-i':'استيراد','nav-e':'تصدير','nav-int':'الاستخبارات','nav-m':'المزيد',
+    'btn-login':'دخول','btn-plans':'عرض الخطط',
+    'h-badge':'منصة التجارة الخارجية الاحترافية #1',
+    'h-title':'استورد. <span class="cn">صدّر.</span><br><span class="cg">سيطر على العالم.</span>',
+    'h-sub':'المنصة الوحيدة التي تجمع الاستيراد الذكي والتصدير الاحترافي. موردون موثقون ومشترون عالميون ومحاكيات وذكاء اصطناعي متخصص — بلغتك.',
+    'h-b1':'📦 استيراد','h-b2':'🚢 تصدير','h-b3':'🤝 استشارات',
+    'hs1':'موردون عالميون','hs2':'مشترون دوليون','hs3':'في العمليات المُدارة','hs4':'متوسط التقييم',
+    'f1t':'موردون موثقون','f1p':'قاعدة بيانات عالمية مع تقييم المخاطر وروابط مباشرة.','f2t':'منتجات ذات هامش عالٍ','f2p':'اختيار يومي لأكثر المنتجات ربحية.','f3t':'محاكي كامل','f3p':'احسب جميع الضرائب والهامش الحقيقي قبل أي طلب.','f4t':'Match Export™','f4p':'منتج + دولة + مشترٍ — تلقائياً.','f5t':'الذكاء الاصطناعي العالمي','f5p':'ذكاء اصطناعي بلغتك للاستيراد والتصدير.','f6t':'استخبارات حصرية','f6p':'المراجحة العالمية وتوقيت الشراء وجدوى المتخصصة.',
+    'tst-title':'نتائج حقيقية','tst-sub':'مستوردون ومصدرون حولوا أعمالهم',
+    'plan-title':'خطط الاستيراد والتصدير','plan-sub':'لا خطة مجانية. فقط لمن يريد نتائج حقيقية.',
+    'cta-title':'هل أنت مستعد للسيطرة على التجارة الخارجية؟','cta-sub':'اختار أكثر من 2300 مشغل BlackPort.','cta-b1':'استكشاف الاستيراد','cta-b2':'استكشاف التصدير',
+    'ai-msg-imp':'مرحباً! أنا متخصص الاستيراد في BlackPort. كيف يمكنني مساعدتك؟',
+    'dd-sup':'الموردون','dd-prod':'المنتجات المربحة','dd-sim':'المحاكي','dd-radar':'رادار الاتجاهات','dd-ai':'ذكاء الاستيراد',
+    'dd-match':'Match Export™','dd-buyers':'المشترون','dd-calc':'حاسبة التصدير','dd-eradar':'رادار التصدير','dd-eai':'ذكاء التصدير','dd-docs':'الوثائق',
+    'dd-plans':'الخطط','dd-aff':'المنتسبون','dd-cons':'الاستشارات',
+  },
+  de:{
+    'nav-i':'Importieren','nav-e':'Exportieren','nav-int':'Intelligenz','nav-m':'Mehr',
+    'btn-login':'Anmelden','btn-plans':'Pläne ansehen',
+    'h-badge':'#1 Premium-Plattform für Außenhandel',
+    'h-title':'Importieren. <span class="cn">Exportieren.</span><br><span class="cg">Die Welt dominieren.</span>',
+    'h-sub':'Die einzige Plattform, die intelligentes Importieren und Premium-Exportieren vereint. Verifizierte Lieferanten, globale Käufer, Simulatoren und KI-Spezialist — in Ihrer Sprache.',
+    'h-b1':'📦 Import','h-b2':'🚢 Export','h-b3':'🤝 Beratung',
+    'hs1':'Globale Lieferanten','hs2':'Internationale Käufer','hs3':'In verwalteten Operationen','hs4':'Durchschnittsbewertung',
+    'f1t':'Verifizierte Lieferanten','f1p':'Globale Datenbank mit Risikobewertungen und Direktlinks.','f2t':'Hochmargen-Produkte','f2p':'Tägliche Auswahl der profitabelsten Produkte.','f3t':'Vollständiger Simulator','f3p':'Alle Steuern und echte Marge vor jeder Bestellung berechnen.','f4t':'Match Export™','f4p':'Produkt + Land + Käufer — automatisch.','f5t':'Globaler KI-Spezialist','f5p':'KI in Ihrer Sprache für Import und Export.','f6t':'Exklusive Intelligenz','f6p':'Globale Arbitrage, Kauftiming und Nischenviabilität.',
+    'tst-title':'Echte Ergebnisse','tst-sub':'Importeure und Exporteure, die ihr Geschäft verändert haben',
+    'plan-title':'Import + Export Pläne','plan-sub':'Kein kostenloser Plan. Nur für diejenigen, die echte Ergebnisse wollen.',
+    'cta-title':'Bereit, den globalen Handel zu dominieren?','cta-sub':'Über 2.300 Betreiber wählten BlackPort.','cta-b1':'Import erkunden','cta-b2':'Export erkunden',
+    'ai-msg-imp':'Hallo! Ich bin der BlackPort-Importspezialist. Wie kann ich helfen?',
+    'dd-sup':'Lieferanten','dd-prod':'Profitable Produkte','dd-sim':'Simulator','dd-radar':'Trend-Radar','dd-ai':'Import-KI',
+    'dd-match':'Match Export™','dd-buyers':'Käufer','dd-calc':'Export-Rechner','dd-eradar':'Export-Radar','dd-eai':'Export-KI','dd-docs':'Dokumentation',
+    'dd-plans':'Pläne','dd-aff':'Partner','dd-cons':'Beratung',
+  },
+  ja:{
+    'nav-i':'輸入','nav-e':'輸出','nav-int':'インテリジェンス','nav-m':'その他',
+    'btn-login':'ログイン','btn-plans':'プランを見る',
+    'h-badge':'#1 プレミアム貿易プラットフォーム',
+    'h-title':'輸入。<span class="cn">輸出。</span><br><span class="cg">世界を制覇。</span>',
+    'h-sub':'スマートな輸入とプレミアム輸出を統合する唯一のプラットフォーム。認定サプライヤー、グローバルバイヤー、シミュレーター、AIスペシャリスト — あなたの言語で。',
+    'h-b1':'📦 輸入','h-b2':'🚢 輸出','h-b3':'🤝 コンサルティング',
+    'hs1':'グローバルサプライヤー','hs2':'国際バイヤー','hs3':'管理された取引','hs4':'平均評価',
+    'f1t':'認定サプライヤー','f1p':'リスクスコアと直接リンク付きのグローバルデータベース。','f2t':'高利益率商品','f2p':'最も収益性の高い商品の毎日のキュレーション。','f3t':'完全シミュレーター','f3p':'注文前に全税金と実際の利益率を計算。','f4t':'Match Export™','f4p':'商品+国+バイヤー — 自動マッチング。','f5t':'グローバルAIスペシャリスト','f5p':'あなたの言語での輸出入AIアシスタント。','f6t':'独自インテリジェンス','f6p':'グローバル裁定取引、購入タイミング、ニッチ分析。',
+    'tst-title':'リアルな成果','tst-sub':'ビジネスを変革した輸入者と輸出者',
+    'plan-title':'輸入・輸出プラン','plan-sub':'無料プランなし。本当の結果を求める人だけのために。',
+    'cta-title':'グローバル貿易を制覇する準備はできていますか？','cta-sub':'2,300以上のオペレーターがBlackPortを選択。','cta-b1':'輸入を探索','cta-b2':'輸出を探索',
+    'ai-msg-imp':'こんにちは！BlackPortの輸入スペシャリストです。どうぞお気軽にご相談ください。',
+    'dd-sup':'サプライヤー','dd-prod':'収益商品','dd-sim':'シミュレーター','dd-radar':'トレンドレーダー','dd-ai':'輸入AI',
+    'dd-match':'Match Export™','dd-buyers':'バイヤー','dd-calc':'輸出計算機','dd-eradar':'輸出レーダー','dd-eai':'輸出AI','dd-docs':'書類',
+    'dd-plans':'プラン','dd-aff':'アフィリエイト','dd-cons':'コンサルティング',
+  },
+  fr:{
+    'nav-i':'Importer','nav-e':'Exporter','nav-int':'Intelligence','nav-m':'Plus',
+    'btn-login':'Connexion','btn-plans':'Voir les plans',
+    'h-badge':'Plateforme #1 de Commerce Extérieur Premium',
+    'h-title':'Importez. <span class="cn">Exportez.</span><br><span class="cg">Dominez le monde.</span>',
+    'h-sub':'La seule plateforme qui unit importation intelligente et exportation premium. Fournisseurs vérifiés, acheteurs mondiaux, simulateurs et IA spécialiste — dans votre langue.',
+    'h-b1':'📦 Importation','h-b2':'🚢 Exportation','h-b3':'🤝 Conseil',
+    'hs1':'Fournisseurs mondiaux','hs2':'Acheteurs internationaux','hs3':'En opérations gérées','hs4':'Note moyenne',
+    'f1t':'Fournisseurs vérifiés','f1p':'Base mondiale avec score de risque et liens directs.','f2t':'Produits à haute marge','f2p':'Sélection quotidienne des produits les plus rentables.','f3t':'Simulateur complet','f3p':'Calculez toutes les taxes et marge réelle avant toute commande.','f4t':'Match Export™','f4p':'Produit + Pays + Acheteur — automatiquement.','f5t':'IA Spécialiste Mondiale','f5p':'IA dans votre langue pour import et export.','f6t':'Intelligence exclusive','f6p':'Arbitrage mondial, timing d\'achat et viabilité de niche.',
+    'tst-title':'Résultats réels','tst-sub':'Importateurs et exportateurs qui ont transformé leur activité',
+    'plan-title':'Plans Import + Export','plan-sub':'Pas de plan gratuit. Uniquement pour ceux qui veulent de vrais résultats.',
+    'cta-title':'Prêt à dominer le commerce mondial ?','cta-sub':'Plus de 2.300 opérateurs ont choisi BlackPort.','cta-b1':'Explorer l\'importation','cta-b2':'Explorer l\'exportation',
+    'ai-msg-imp':'Bonjour ! Je suis le spécialiste import de BlackPort. Comment puis-je vous aider ?',
+    'dd-sup':'Fournisseurs','dd-prod':'Produits Rentables','dd-sim':'Simulateur','dd-radar':'Radar de Tendances','dd-ai':'IA Import',
+    'dd-match':'Match Export™','dd-buyers':'Acheteurs','dd-calc':'Calculatrice Export','dd-eradar':'Radar Export','dd-eai':'IA Export','dd-docs':'Documentation',
+    'dd-plans':'Plans','dd-aff':'Affiliés','dd-cons':'Conseil',
+  },
+  it:{
+    'nav-i':'Importare','nav-e':'Esportare','nav-int':'Intelligence','nav-m':'Altro',
+    'btn-login':'Accedi','btn-plans':'Vedi piani',
+    'h-badge':'Piattaforma #1 di Commercio Estero Premium',
+    'h-title':'Importa. <span class="cn">Esporta.</span><br><span class="cg">Domina il mondo.</span>',
+    'h-sub':'L\'unica piattaforma che unisce importazione intelligente ed esportazione premium. Fornitori verificati, acquirenti globali, simulatori e IA specialista — nella tua lingua.',
+    'h-b1':'📦 Importazione','h-b2':'🚢 Esportazione','h-b3':'🤝 Consulenza',
+    'hs1':'Fornitori globali','hs2':'Acquirenti internazionali','hs3':'In operazioni gestite','hs4':'Valutazione media',
+    'f1t':'Fornitori verificati','f1p':'Database globale con punteggio di rischio e link diretti.','f2t':'Prodotti ad alto margine','f2p':'Selezione quotidiana dei prodotti più redditizi.','f3t':'Simulatore completo','f3p':'Calcola tutte le tasse e il margine reale prima di ogni ordine.','f4t':'Match Export™','f4p':'Prodotto + Paese + Acquirente — automaticamente.','f5t':'IA Specialista Globale','f5p':'IA nella tua lingua per import ed export.','f6t':'Intelligence esclusiva','f6p':'Arbitraggio globale, timing di acquisto e viabilità di nicchia.',
+    'tst-title':'Risultati reali','tst-sub':'Importatori ed esportatori che hanno trasformato il business',
+    'plan-title':'Piani Import + Export','plan-sub':'Nessun piano gratuito. Solo per chi vuole risultati veri.',
+    'cta-title':'Pronto a dominare il commercio globale?','cta-sub':'Oltre 2.300 operatori hanno scelto BlackPort.','cta-b1':'Esplora importazione','cta-b2':'Esplora esportazione',
+    'ai-msg-imp':'Ciao! Sono lo specialista import di BlackPort. Come posso aiutarti?',
+    'dd-sup':'Fornitori','dd-prod':'Prodotti Redditizi','dd-sim':'Simulatore','dd-radar':'Radar Tendenze','dd-ai':'IA Import',
+    'dd-match':'Match Export™','dd-buyers':'Acquirenti','dd-calc':'Calcolatore Export','dd-eradar':'Radar Export','dd-eai':'IA Export','dd-docs':'Documentazione',
+    'dd-plans':'Piani','dd-aff':'Affiliati','dd-cons':'Consulenza',
+  },
+  ko:{
+    'nav-i':'수입','nav-e':'수출','nav-int':'인텔리전스','nav-m':'더보기',
+    'btn-login':'로그인','btn-plans':'요금제 보기',
+    'h-badge':'#1 프리미엄 글로벌 무역 플랫폼',
+    'h-title':'수입하세요. <span class="cn">수출하세요.</span><br><span class="cg">세계를 지배하세요.</span>',
+    'h-sub':'스마트 수입과 프리미엄 수출을 통합한 유일한 플랫폼. 검증된 공급업체, 글로벌 바이어, 시뮬레이터, AI 전문가 — 귀하의 언어로.',
+    'h-b1':'📦 수입','h-b2':'🚢 수출','h-b3':'🤝 컨설팅',
+    'hs1':'글로벌 공급업체','hs2':'국제 바이어','hs3':'관리된 거래','hs4':'평균 평점',
+    'f1t':'검증된 공급업체','f1p':'리스크 점수와 직접 링크가 포함된 글로벌 데이터베이스.','f2t':'고마진 상품','f2p':'가장 수익성 높은 상품의 일일 큐레이션.','f3t':'완전 시뮬레이터','f3p':'주문 전에 모든 세금과 실제 이익률 계산.','f4t':'Match Export™','f4p':'상품+국가+바이어 — 자동 매칭.','f5t':'글로벌 AI 전문가','f5p':'수출입을 위한 귀하의 언어 AI 어시스턴트.','f6t':'독점 인텔리전스','f6p':'글로벌 차익거래, 구매 타이밍 및 틈새 타당성.',
+    'tst-title':'실제 성과','tst-sub':'비즈니스를 변화시킨 수입업체와 수출업체',
+    'plan-title':'수입 + 수출 요금제','plan-sub':'무료 요금제 없음. 진짜 결과를 원하는 사람만을 위해.',
+    'cta-title':'글로벌 무역을 지배할 준비가 되셨나요?','cta-sub':'2,300개 이상의 운영업체가 BlackPort를 선택.','cta-b1':'수입 탐색','cta-b2':'수출 탐색',
+    'ai-msg-imp':'안녕하세요! BlackPort 수입 전문가입니다. 어떻게 도와드릴까요?',
+    'dd-sup':'공급업체','dd-prod':'수익 상품','dd-sim':'시뮬레이터','dd-radar':'트렌드 레이더','dd-ai':'수입 AI',
+    'dd-match':'Match Export™','dd-buyers':'바이어','dd-calc':'수출 계산기','dd-eradar':'수출 레이더','dd-eai':'수출 AI','dd-docs':'서류',
+    'dd-plans':'요금제','dd-aff':'제휴','dd-cons':'컨설팅',
+  },
+  tr:{
+    'nav-i':'İthalat','nav-e':'İhracat','nav-int':'İstihbarat','nav-m':'Daha Fazla',
+    'btn-login':'Giriş','btn-plans':'Planları Gör',
+    'h-badge':'#1 Premium Global Ticaret Platformu',
+    'h-title':'İthal edin. <span class="cn">İhraç edin.</span><br><span class="cg">Dünyaya hükmedin.</span>',
+    'h-sub':'Akıllı ithalatı ve premium ihracatı bir araya getiren tek platform. Doğrulanmış tedarikçiler, küresel alıcılar, simülatörler ve uzman AI — kendi dilinizde.',
+    'h-b1':'📦 İthalat','h-b2':'🚢 İhracat','h-b3':'🤝 Danışmanlık',
+    'hs1':'Global tedarikçiler','hs2':'Uluslararası alıcılar','hs3':'Yönetilen operasyonlarda','hs4':'Ortalama puan',
+    'f1t':'Doğrulanmış tedarikçiler','f1p':'Risk puanlı ve doğrudan bağlantılı global veritabanı.','f2t':'Yüksek marjlı ürünler','f2p':'En kârlı ürünlerin günlük küratörlüğü.','f3t':'Tam simülatör','f3p':'Her siparişten önce tüm vergileri ve gerçek marjı hesaplayın.','f4t':'Match Export™','f4p':'Ürün + Ülke + Alıcı — otomatik eşleştirme.','f5t':'Global AI Uzmanı','f5p':'İthalat ve ihracat için kendi dilinizdeki AI.','f6t':'Özel istihbarat','f6p':'Global arbitraj, satın alma zamanlaması ve niş uygulanabilirliği.',
+    'tst-title':'Gerçek sonuçlar','tst-sub':'İşlerini dönüştüren ithalatçılar ve ihracatçılar',
+    'plan-title':'İthalat + İhracat Planları','plan-sub':'Ücretsiz plan yok. Yalnızca gerçek sonuçlar isteyenler için.',
+    'cta-title':'Global ticarete hükmetmeye hazır mısınız?','cta-sub':'2.300\'den fazla operatör BlackPort\'u seçti.','cta-b1':'İthalatı keşfedin','cta-b2':'İhracatı keşfedin',
+    'ai-msg-imp':'Merhaba! BlackPort\'un ithalat uzmanıyım. Size nasıl yardımcı olabilirim?',
+    'dd-sup':'Tedarikçiler','dd-prod':'Kârlı Ürünler','dd-sim':'Simülatör','dd-radar':'Trend Radarı','dd-ai':'İthalat AI',
+    'dd-match':'Match Export™','dd-buyers':'Alıcılar','dd-calc':'İhracat Hesaplayıcı','dd-eradar':'İhracat Radarı','dd-eai':'İhracat AI','dd-docs':'Belgeler',
+    'dd-plans':'Planlar','dd-aff':'Ortaklar','dd-cons':'Danışmanlık',
+  },
+  ru:{
+    'nav-i':'Импорт','nav-e':'Экспорт','nav-int':'Аналитика','nav-m':'Ещё',
+    'btn-login':'Войти','btn-plans':'Смотреть планы',
+    'h-badge':'Платформа внешней торговли #1 Premium',
+    'h-title':'Импортируйте. <span class="cn">Экспортируйте.</span><br><span class="cg">Завоюйте мир.</span>',
+    'h-sub':'Единственная платформа, объединяющая умный импорт и премиум-экспорт. Проверенные поставщики, глобальные покупатели, симуляторы и ИИ-специалист — на вашем языке.',
+    'h-b1':'📦 Импорт','h-b2':'🚢 Экспорт','h-b3':'🤝 Консалтинг',
+    'hs1':'Мировые поставщики','hs2':'Международные покупатели','hs3':'В управляемых операциях','hs4':'Средняя оценка',
+    'f1t':'Проверенные поставщики','f1p':'Глобальная база данных с оценкой рисков и прямыми ссылками.','f2t':'Высокомаржинальные товары','f2p':'Ежедневный отбор самых прибыльных товаров.','f3t':'Полный симулятор','f3p':'Рассчитайте все налоги и реальную маржу перед любым заказом.','f4t':'Match Export™','f4p':'Товар + Страна + Покупатель — автоматически.','f5t':'Глобальный ИИ-специалист','f5p':'ИИ на вашем языке для импорта и экспорта.','f6t':'Эксклюзивная аналитика','f6p':'Глобальный арбитраж, тайминг покупки и анализ ниш.',
+    'tst-title':'Реальные результаты','tst-sub':'Импортёры и экспортёры, которые трансформировали бизнес',
+    'plan-title':'Планы Импорт + Экспорт','plan-sub':'Нет бесплатного плана. Только для тех, кто хочет реальных результатов.',
+    'cta-title':'Готовы доминировать в глобальной торговле?','cta-sub':'Более 2300 операторов выбрали BlackPort.','cta-b1':'Исследовать импорт','cta-b2':'Исследовать экспорт',
+    'ai-msg-imp':'Привет! Я специалист по импорту BlackPort. Чем могу помочь?',
+    'dd-sup':'Поставщики','dd-prod':'Прибыльные товары','dd-sim':'Симулятор','dd-radar':'Радар трендов','dd-ai':'AI импорт',
+    'dd-match':'Match Export™','dd-buyers':'Покупатели','dd-calc':'Калькулятор экспорта','dd-eradar':'Радар экспорта','dd-eai':'AI экспорт','dd-docs':'Документы',
+    'dd-plans':'Планы','dd-aff':'Партнёры','dd-cons':'Консалтинг',
+  },
+  hi:{
+    'nav-i':'आयात','nav-e':'निर्यात','nav-int':'खुफिया','nav-m':'अधिक',
+    'btn-login':'लॉगिन','btn-plans':'योजनाएं देखें',
+    'h-badge':'#1 प्रीमियम वैश्विक व्यापार प्लेटफॉर्म',
+    'h-title':'आयात करें। <span class="cn">निर्यात करें।</span><br><span class="cg">दुनिया पर हावी हों।</span>',
+    'h-sub':'स्मार्ट आयात और प्रीमियम निर्यात को एकीकृत करने वाला एकमात्र प्लेटफॉर्म। सत्यापित आपूर्तिकर्ता, वैश्विक खरीदार, सिम्युलेटर और AI विशेषज्ञ — आपकी भाषा में।',
+    'h-b1':'📦 आयात','h-b2':'🚢 निर्यात','h-b3':'🤝 परामर्श',
+    'hs1':'वैश्विक आपूर्तिकर्ता','hs2':'अंतर्राष्ट्रीय खरीदार','hs3':'प्रबंधित संचालन में','hs4':'औसत रेटिंग',
+    'f1t':'सत्यापित आपूर्तिकर्ता','f1p':'जोखिम स्कोर और सीधे लिंक के साथ वैश्विक डेटाबेस।','f2t':'उच्च-मार्जिन उत्पाद','f2p':'सबसे लाभदायक उत्पादों का दैनिक क्यूरेशन।','f3t':'पूर्ण सिम्युलेटर','f3p':'कोई भी ऑर्डर करने से पहले सभी करों और वास्तविक मार्जिन की गणना करें।','f4t':'Match Export™','f4p':'उत्पाद + देश + खरीदार — स्वचालित रूप से।','f5t':'वैश्विक AI विशेषज्ञ','f5p':'आयात और निर्यात के लिए आपकी भाषा में AI।','f6t':'विशेष खुफिया','f6p':'वैश्विक आर्बिट्रेज, खरीद समय और आला व्यवहार्यता।',
+    'tst-title':'वास्तविक परिणाम','tst-sub':'आयातकों और निर्यातकों ने अपना व्यवसाय बदला',
+    'plan-title':'आयात + निर्यात योजनाएं','plan-sub':'कोई मुफ्त योजना नहीं। केवल उन लोगों के लिए जो वास्तविक परिणाम चाहते हैं।',
+    'cta-title':'वैश्विक व्यापार पर हावी होने के लिए तैयार हैं?','cta-sub':'2,300+ ऑपरेटर पहले से ही BlackPort चुन चुके हैं।','cta-b1':'आयात अन्वेषण करें','cta-b2':'निर्यात अन्वेषण करें',
+    'ai-msg-imp':'नमस्ते! मैं BlackPort का आयात विशेषज्ञ हूं। मैं आपकी कैसे मदद कर सकता हूं?',
+    'dd-sup':'आपूर्तिकर्ता','dd-prod':'लाभदायक उत्पाद','dd-sim':'सिम्युलेटर','dd-radar':'ट्रेंड रडार','dd-ai':'आयात AI',
+    'dd-match':'Match Export™','dd-buyers':'खरीदार','dd-calc':'निर्यात कैलकुलेटर','dd-eradar':'निर्यात रडार','dd-eai':'निर्यात AI','dd-docs':'दस्तावेज़',
+    'dd-plans':'योजनाएं','dd-aff':'सहयोगी','dd-cons':'परामर्श',
+  },
+  nl:{
+    'nav-i':'Importeren','nav-e':'Exporteren','nav-int':'Intelligentie','nav-m':'Meer',
+    'btn-login':'Inloggen','btn-plans':'Plannen bekijken',
+    'h-badge':'#1 Premium Globaal Handelsplatform',
+    'h-title':'Importeer. <span class="cn">Exporteer.</span><br><span class="cg">Domineer de wereld.</span>',
+    'h-sub':'Het enige platform dat slimme import en premium export combineert. Geverifieerde leveranciers, wereldwijde kopers, simulatoren en AI-specialist — in uw taal.',
+    'h-b1':'📦 Import','h-b2':'🚢 Export','h-b3':'🤝 Advies',
+    'hs1':'Globale leveranciers','hs2':'Internationale kopers','hs3':'In beheerde operaties','hs4':'Gemiddelde beoordeling',
+    'f1t':'Geverifieerde leveranciers','f1p':'Globale database met risicoscores en directe links.','f2t':'Hoge-marge producten','f2p':'Dagelijkse selectie van de meest winstgevende producten.','f3t':'Volledige simulator','f3p':'Bereken alle belastingen en werkelijke marge voor elke bestelling.','f4t':'Match Export™','f4p':'Product + Land + Koper — automatisch.','f5t':'Globale AI-specialist','f5p':'AI in uw taal voor import en export.','f6t':'Exclusieve intelligentie','f6p':'Globale arbitrage, kooptiming en niche-haalbaarheid.',
+    'tst-title':'Echte resultaten','tst-sub':'Importeurs en exporteurs die hun bedrijf transformeerden',
+    'plan-title':'Import + Export Plannen','plan-sub':'Geen gratis plan. Alleen voor wie echte resultaten wil.',
+    'cta-title':'Klaar om de wereldhandel te domineren?','cta-sub':'Meer dan 2.300 operators kozen BlackPort.','cta-b1':'Import verkennen','cta-b2':'Export verkennen',
+    'ai-msg-imp':'Hallo! Ik ben de BlackPort importspecialist. Hoe kan ik u helpen?',
+    'dd-sup':'Leveranciers','dd-prod':'Winstgevende Producten','dd-sim':'Simulator','dd-radar':'Trend Radar','dd-ai':'Import AI',
+    'dd-match':'Match Export™','dd-buyers':'Kopers','dd-calc':'Export Calculator','dd-eradar':'Export Radar','dd-eai':'Export AI','dd-docs':'Documentatie',
+    'dd-plans':'Plannen','dd-aff':'Affiliates','dd-cons':'Advies',
+  },
+  pl:{
+    'nav-i':'Import','nav-e':'Eksport','nav-int':'Wywiad','nav-m':'Więcej',
+    'btn-login':'Zaloguj','btn-plans':'Zobacz plany',
+    'h-badge':'#1 Premium Globalna Platforma Handlowa',
+    'h-title':'Importuj. <span class="cn">Eksportuj.</span><br><span class="cg">Zdominuj świat.</span>',
+    'h-sub':'Jedyna platforma łącząca inteligentny import i premium eksport. Zweryfikowani dostawcy, globalni nabywcy, symulatory i specjalista AI — w Twoim języku.',
+    'h-b1':'📦 Import','h-b2':'🚢 Eksport','h-b3':'🤝 Doradztwo',
+    'hs1':'Globalni dostawcy','hs2':'Międzynarodowi nabywcy','hs3':'W zarządzanych operacjach','hs4':'Średnia ocena',
+    'f1t':'Zweryfikowani dostawcy','f1p':'Globalna baza danych z oceną ryzyka i bezpośrednimi linkami.','f2t':'Produkty o wysokiej marży','f2p':'Codzienna selekcja najbardziej dochodowych produktów.','f3t':'Pełny symulator','f3p':'Oblicz wszystkie podatki i rzeczywistą marżę przed każdym zamówieniem.','f4t':'Match Export™','f4p':'Produkt + Kraj + Nabywca — automatycznie.','f5t':'Globalny Specjalista AI','f5p':'AI w Twoim języku do importu i eksportu.','f6t':'Ekskluzywny wywiad','f6p':'Globalna arbitraż, timing zakupu i opłacalność niszy.',
+    'tst-title':'Prawdziwe wyniki','tst-sub':'Importerzy i eksporterzy, którzy transformowali swój biznes',
+    'plan-title':'Plany Import + Eksport','plan-sub':'Brak planu darmowego. Tylko dla tych, którzy chcą prawdziwych wyników.',
+    'cta-title':'Gotowy zdominować globalny handel?','cta-sub':'Ponad 2.300 operatorów wybrało BlackPort.','cta-b1':'Odkryj import','cta-b2':'Odkryj eksport',
+    'ai-msg-imp':'Cześć! Jestem specjalistą ds. importu BlackPort. Jak mogę Ci pomóc?',
+    'dd-sup':'Dostawcy','dd-prod':'Dochodowe Produkty','dd-sim':'Symulator','dd-radar':'Radar Trendów','dd-ai':'AI Import',
+    'dd-match':'Match Export™','dd-buyers':'Nabywcy','dd-calc':'Kalkulator Eksportu','dd-eradar':'Radar Eksportu','dd-eai':'AI Eksport','dd-docs':'Dokumentacja',
+    'dd-plans':'Plany','dd-aff':'Partnerzy','dd-cons':'Doradztwo',
+  },
+  vi:{
+    'nav-i':'Nhập khẩu','nav-e':'Xuất khẩu','nav-int':'Tình báo','nav-m':'Thêm',
+    'btn-login':'Đăng nhập','btn-plans':'Xem gói',
+    'h-badge':'Nền tảng thương mại ngoại #1 Premium',
+    'h-title':'Nhập khẩu. <span class="cn">Xuất khẩu.</span><br><span class="cg">Thống trị thế giới.</span>',
+    'h-sub':'Nền tảng duy nhất kết hợp nhập khẩu thông minh và xuất khẩu cao cấp. Nhà cung cấp được xác minh, người mua toàn cầu, trình mô phỏng và AI chuyên gia — bằng ngôn ngữ của bạn.',
+    'h-b1':'📦 Nhập khẩu','h-b2':'🚢 Xuất khẩu','h-b3':'🤝 Tư vấn',
+    'hs1':'Nhà cung cấp toàn cầu','hs2':'Người mua quốc tế','hs3':'Trong các hoạt động được quản lý','hs4':'Đánh giá trung bình',
+    'f1t':'Nhà cung cấp được xác minh','f1p':'Cơ sở dữ liệu toàn cầu với điểm rủi ro và liên kết trực tiếp.','f2t':'Sản phẩm lợi nhuận cao','f2p':'Tuyển chọn hàng ngày các sản phẩm sinh lời nhất.','f3t':'Trình mô phỏng đầy đủ','f3p':'Tính tất cả thuế và lợi nhuận thực trước bất kỳ đơn hàng nào.','f4t':'Match Export™','f4p':'Sản phẩm + Quốc gia + Người mua — tự động.','f5t':'AI Chuyên gia Toàn cầu','f5p':'AI bằng ngôn ngữ của bạn cho nhập và xuất khẩu.','f6t':'Tình báo độc quyền','f6p':'Chênh lệch giá toàn cầu, thời điểm mua và khả năng thi trường ngách.',
+    'tst-title':'Kết quả thực tế','tst-sub':'Nhà nhập khẩu và xuất khẩu đã chuyển đổi doanh nghiệp',
+    'plan-title':'Gói Nhập + Xuất khẩu','plan-sub':'Không có gói miễn phí. Chỉ dành cho những ai muốn kết quả thực sự.',
+    'cta-title':'Sẵn sàng thống trị thương mại toàn cầu?','cta-sub':'Hơn 2.300 nhà điều hành đã chọn BlackPort.','cta-b1':'Khám phá nhập khẩu','cta-b2':'Khám phá xuất khẩu',
+    'ai-msg-imp':'Xin chào! Tôi là chuyên gia nhập khẩu của BlackPort. Tôi có thể giúp gì cho bạn?',
+    'dd-sup':'Nhà cung cấp','dd-prod':'Sản phẩm lợi nhuận','dd-sim':'Trình mô phỏng','dd-radar':'Radar xu hướng','dd-ai':'AI Nhập khẩu',
+    'dd-match':'Match Export™','dd-buyers':'Người mua','dd-calc':'Máy tính xuất khẩu','dd-eradar':'Radar xuất khẩu','dd-eai':'AI Xuất khẩu','dd-docs':'Tài liệu',
+    'dd-plans':'Gói','dd-aff':'Liên kết','dd-cons':'Tư vấn',
+  },
+};
+
+// IDs to translate
+const ID_MAP={
+  'nt-import':'nav-i','nt-export':'nav-e','nt-intel':'nav-int','nt-more':'nav-m',
+  'btn-login':'btn-login','btn-plans':'btn-plans',
+  'h-badge':'h-badge','h-title':'h-title','h-sub':'h-sub',
+  'h-b1':'h-b1','h-b2':'h-b2','h-b3':'h-b3',
+  'hs1':'hs1','hs2':'hs2','hs3':'hs3','hs4':'hs4',
+  'f1t':'f1t','f1p':'f1p','f2t':'f2t','f2p':'f2p','f3t':'f3t','f3p':'f3p',
+  'f4t':'f4t','f4p':'f4p','f5t':'f5t','f5p':'f5p','f6t':'f6t','f6p':'f6p',
+  'tst-title':'tst-title','tst-sub':'tst-sub',
+  'plan-title':'plan-title','plan-sub':'plan-sub',
+  'cta-title':'cta-title','cta-sub':'cta-sub','cta-b1':'cta-b1','cta-b2':'cta-b2',
+  'ai-msg-imp':'ai-msg-imp',
+  'dd-sup':'dd-sup','dd-prod':'dd-prod','dd-sim':'dd-sim','dd-radar':'dd-radar','dd-ai':'dd-ai',
+  'dd-match':'dd-match','dd-buyers':'dd-buyers','dd-calc':'dd-calc','dd-eradar':'dd-eradar','dd-eai':'dd-eai','dd-docs':'dd-docs',
+  'dd-plans':'dd-plans','dd-aff':'dd-aff','dd-cons':'dd-cons',
+};
+
+let curLang='pt';
+function tr(k){return(T[curLang]&&T[curLang][k])||(T.en&&T.en[k])||k;}
+
+function applyTranslations(){
+  document.documentElement.lang=curLang;
+  document.documentElement.dir=curLang==='ar'?'rtl':'ltr';
+  Object.entries(ID_MAP).forEach(([id,key])=>{
+    const el=document.getElementById(id);
+    if(el)el.innerHTML=tr(key);
+  });
+}
+
+function setLang(code){
+  const lang=LANGS.find(l=>l.code===code)||LANGS[0];
+  curLang=lang.code;
+  document.getElementById('lang-overlay').style.display='none';
+  document.getElementById('lang-flag').textContent=lang.flag+' '+lang.code.toUpperCase();
+  applyTranslations();
+}
+
+// Build language grid
+document.getElementById('lang-grid').innerHTML=LANGS.map(l=>`
+  <button class="lang-btn" onclick="setLang('${l.code}')">
+    <div class="lf">${l.flag}</div>
+    <div class="ln">${l.name}</div>
+    <div class="lnat">${l.native}</div>
+  </button>`).join('');
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function go(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  const el=document.getElementById('pg-'+id);
+  if(el)el.classList.add('on');
+  window.scrollTo(0,0);
+  if(id==='intel-arb')setTimeout(renderArb,50);
+  if(id==='intel-timing'){setTimeout(()=>{tpL();calcTiming();},50);}
+  if(id==='intel-nicho')setTimeout(calcNicho,50);
+  if(id==='import-sim')setTimeout(calcSim,50);
+  if(id==='export-calc')setTimeout(calcExp,50);
+  if(id==='import-radar'||id==='export-radar')setTimeout(renderRadars,50);
+  if(id==='export-docs')setTimeout(()=>{renderDocs();calcInco();},50);
+}
+
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+const SUPS=[
+  {n:'Shenzhen TechMax',c:'China',cat:'Eletrônicos',r:'low',s:4.9,y:9,o:9.4,l:'https://alibaba.com'},
+  {n:'Guangzhou FashionHub',c:'China',cat:'Moda',r:'low',s:4.7,y:6,o:8.8,l:'https://aliexpress.com'},
+  {n:'Seoul Beauty Partners',c:'Coreia do Sul',cat:'Beleza',r:'low',s:4.9,y:12,o:9.6,l:'https://globalsources.com'},
+  {n:'Mumbai StyleWorks',c:'Índia',cat:'Moda',r:'med',s:4.2,y:4,o:7.2,l:'https://globalsources.com'},
+  {n:'Taipei ElectroPro',c:'Taiwan',cat:'Eletrônicos',r:'low',s:4.8,y:10,o:9.1,l:'https://globalsources.com'},
+  {n:'Dongguan FitGear',c:'China',cat:'Fitness',r:'low',s:4.6,y:7,o:8.5,l:'https://alibaba.com'},
+  {n:'Ankara HomeDecor',c:'Turquia',cat:'Casa',r:'med',s:4.0,y:5,o:6.9,l:'https://made-in-china.com'},
+  {n:'Delhi CraftExports',c:'Índia',cat:'Casa',r:'high',s:3.6,y:1,o:5.5,l:'https://alibaba.com'},
+];
+const rL=r=>({low:'Baixo',med:'Médio',high:'Alto'}[r]);
+const rT=r=>({low:'#00e5a0',med:'#f5a623',high:'#ff4d6d'}[r]);
+function renderSups(list){
+  const g=document.getElementById('sup-grid');if(!g)return;
+  g.innerHTML=list.map(s=>`
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.6rem">
+        <div><div style="font-size:.92rem;font-weight:700">${s.n}</div><div style="font-size:11px;color:var(--text2)">🌍 ${s.c} · ${s.cat}</div></div>
+        <span style="background:${rT(s.r)}18;color:${rT(s.r)};font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;border:1px solid ${rT(s.r)}30">${rL(s.r)}</span>
+      </div>
+      <div style="font-size:11px;color:var(--amber);margin-bottom:.45rem">${'★'.repeat(Math.floor(s.s))} <span style="color:var(--text2)">${s.s} · ${s.y} anos</span></div>
+      <div style="background:var(--bg3);border-radius:7px;padding:.35rem .65rem;margin-bottom:.6rem;display:flex;justify-content:space-between;font-size:12px">
+        <span style="color:var(--text2)">Oportunidade</span><span style="font-weight:800;color:var(--neon)">${s.o}/10</span>
+      </div>
+      <div class="opp-bar"><div class="opp-fill" style="width:${s.o*10}%"></div></div>
+      <div style="display:flex;gap:5px;margin-top:.6rem">
+        <button class="btn-sm bsn" onclick="window.open('${s.l}','_blank')">Ver →</button>
+        <button class="btn-sm bsg">Detalhes</button>
+      </div>
+    </div>`).join('');
+}
+function filterSup(){
+  const q=document.getElementById('sup-q')?.value.toLowerCase()||'';
+  const p=document.getElementById('sup-p')?.value||'';
+  const c=document.getElementById('sup-c')?.value||'';
+  const r=document.getElementById('sup-r')?.value||'';
+  renderSups(SUPS.filter(s=>(!q||s.n.toLowerCase().includes(q)||s.cat.toLowerCase().includes(q))&&(!p||s.c===p)&&(!c||s.cat===c)&&(!r||s.r===r)));
+}
+renderSups(SUPS);
+
+const PRODS=[
+  {n:'Fone Bluetooth ANC',c:'Eletrônicos',e:'🎧',cu:28,rv:149,t:'+34%',d:'med',ai:9.2,l:'https://aliexpress.com'},
+  {n:'Massageador Facial LED',c:'Beleza',e:'💆',cu:12,rv:89,t:'+67%',d:'easy',ai:9.5,l:'https://aliexpress.com'},
+  {n:'Organizador Modular',c:'Casa',e:'🗂️',cu:8,rv:59,t:'+22%',d:'easy',ai:8.8,l:'https://alibaba.com'},
+  {n:'Smartwatch Ultra',c:'Eletrônicos',e:'⌚',cu:32,rv:179,t:'+18%',d:'hard',ai:7.9,l:'https://alibaba.com'},
+  {n:'Kit Fitness Band',c:'Fitness',e:'🏋️',cu:6,rv:49,t:'+41%',d:'easy',ai:8.6,l:'https://aliexpress.com'},
+  {n:'Mini Projetor HD',c:'Eletrônicos',e:'📽️',cu:45,rv:269,t:'+53%',d:'med',ai:9.0,l:'https://alibaba.com'},
+  {n:'Sérum Vitamina C',c:'Beleza',e:'✨',cu:9,rv:69,t:'+71%',d:'easy',ai:9.3,l:'https://globalsources.com'},
+];
+const DM={easy:['Fácil','rgba(0,229,160,.1)','#00e5a0'],med:['Médio','rgba(245,166,35,.1)','#f5a623'],hard:['Difícil','rgba(255,77,109,.1)','#ff4d6d']};
+function renderProd(list){
+  const g=document.getElementById('prod-grid');if(!g)return;
+  g.innerHTML=list.map(p=>`
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="background:var(--bg3);height:95px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative">
+        ${p.e}<span class="prod-trend">▲ ${p.t}</span>
+      </div>
+      <div style="padding:.9rem">
+        <div style="font-size:.9rem;font-weight:700;margin-bottom:.45rem">${p.n}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.3rem;margin:.4rem 0">
+          <div style="background:var(--bg3);border-radius:6px;padding:.35rem;text-align:center"><div style="font-size:9px;color:var(--text2)">Custo</div><div style="font-size:11px;font-weight:800;color:var(--neon)">US$${p.cu}</div></div>
+          <div style="background:var(--bg3);border-radius:6px;padding:.35rem;text-align:center"><div style="font-size:9px;color:var(--text2)">Revenda</div><div style="font-size:11px;font-weight:800">R$${p.rv}</div></div>
+          <div style="background:var(--bg3);border-radius:6px;padding:.35rem;text-align:center"><div style="font-size:9px;color:var(--text2)">Margem</div><div style="font-size:11px;font-weight:800;color:var(--green)">${Math.round((p.rv-p.cu*5.1)/p.rv*100)}%</div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.35rem">
+          <span style="background:${DM[p.d][1]};color:${DM[p.d][2]};font-size:10px;padding:2px 7px;border-radius:20px;font-weight:700">${DM[p.d][0]}</span>
+          <span style="background:var(--neon3);border:1px solid var(--border);border-radius:6px;padding:2px 7px;font-size:10px;font-weight:800;color:var(--neon)">Score ${p.ai}</span>
+        </div>
+        <button class="btn-sm bsn" style="width:100%;padding:7px;margin-top:.5rem" onclick="window.open('${p.l}','_blank')">Ver fornecedor →</button>
+      </div>
+    </div>`).join('');
+}
+function filterProd(){
+  const q=document.getElementById('prod-q')?.value.toLowerCase()||'';
+  const c=document.getElementById('prod-c')?.value||'';
+  renderProd(PRODS.filter(p=>(!q||p.n.toLowerCase().includes(q))&&(!c||p.c===c)));
+}
+renderProd(PRODS);
+
+const BUYERS=[
+  {n:'Kaffee Import GmbH',p:'Alemanha',s:'Alimentos',c:'einkauf@kaffeeimport.de',v:'500ton/ano',i:'Café, cacau, açaí'},
+  {n:'Japan Natural Foods',p:'Japão',s:'Alimentos',c:'import@jnf.jp',v:'200ton/ano',i:'Café especial, mel'},
+  {n:'Dubai Beauty Trading',p:'Emirados Árabes',s:'Cosméticos',c:'buying@dbt.ae',v:'US$2M/ano',i:'Cosméticos naturais'},
+  {n:'Lusofonia Distribution',p:'Portugal',s:'Cosméticos',c:'compras@lusofonia.pt',v:'US$800k/ano',i:'Beleza brasileira'},
+  {n:'American Footwear Group',p:'EUA',s:'Têxtil',c:'purchasing@afgusa.com',v:'US$5M/ano',i:'Calçados couro'},
+  {n:'Gulf Honey Trading',p:'Emirados Árabes',s:'Alimentos',c:'buy@gulfhoney.ae',v:'100ton/ano',i:'Mel orgânico'},
+  {n:'Holz und Möbel AG',p:'Alemanha',s:'Móveis',c:'import@holzmobel.de',v:'300m³/ano',i:'Madeira certificada'},
+];
+function renderBuyers(list){
+  const g=document.getElementById('buy-grid');if(!g)return;
+  g.innerHTML=list.map(b=>`
+    <div class="card e">
+      <div style="font-size:.9rem;font-weight:700;margin-bottom:.3rem">${b.n}</div>
+      <div style="font-size:11px;color:var(--text2);margin-bottom:.6rem">🌍 ${b.p} · ${b.s}</div>
+      <div style="background:var(--bg3);border-radius:7px;padding:.5rem;margin-bottom:.55rem">
+        <div style="font-size:11px;color:var(--text2)">📦 ${b.i}</div>
+        <div style="font-size:11px;color:var(--exp);font-weight:700;margin-top:2px">💰 ${b.v}</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:2px">✉️ ${b.c}</div>
+      </div>
+      <div style="display:flex;gap:5px">
+        <button class="btn-sm bse" onclick="window.open('mailto:${b.c}')">Contatar →</button>
+        <button class="btn-sm bsg">Detalhes</button>
+      </div>
+    </div>`).join('');
+}
+function filterBuyers(){
+  const q=document.getElementById('bq')?.value.toLowerCase()||'';
+  const p=document.getElementById('bp')?.value||'';
+  const s=document.getElementById('bseg')?.value||'';
+  renderBuyers(BUYERS.filter(b=>(!q||b.n.toLowerCase().includes(q)||b.i.toLowerCase().includes(q))&&(!p||b.p===p)&&(!s||b.s===s)));
+}
+renderBuyers(BUYERS);
+
+// MATCH
+const MATCHDB={
+  'café':[{p:'🇩🇪 Alemanha',s:97,d:'Muito Alta',c:'+12%',t:'US$4.200/ton'},{p:'🇯🇵 Japão',s:94,d:'Alta',c:'+8%',t:'US$5.100/ton'},{p:'🇺🇸 EUA',s:91,d:'Alta',c:'+15%',t:'US$3.800/ton'},{p:'🇦🇪 Emirados',s:88,d:'Alta',c:'+22%',t:'US$5.800/ton'}],
+  'cosméticos':[{p:'🇵🇹 Portugal',s:96,d:'Alta',c:'+18%',t:'US$28/un'},{p:'🇦🇪 Emirados',s:93,d:'Muito Alta',c:'+31%',t:'US$45/un'},{p:'🇦🇷 Argentina',s:89,d:'Alta',c:'+9%',t:'US$22/un'}],
+  'calçados':[{p:'🇺🇸 EUA',s:95,d:'Muito Alta',c:'+11%',t:'US$55/par'},{p:'🇩🇪 Alemanha',s:90,d:'Alta',c:'+7%',t:'US$62/par'}],
+  'mel':[{p:'🇩🇪 Alemanha',s:98,d:'Muito Alta',c:'+16%',t:'US$3.500/ton'},{p:'🇯🇵 Japão',s:95,d:'Alta',c:'+12%',t:'US$4.200/ton'}],
+  'madeira':[{p:'🇨🇳 China',s:96,d:'Muito Alta',c:'+20%',t:'US$280/m³'},{p:'🇺🇸 EUA',s:92,d:'Alta',c:'+14%',t:'US$320/m³'}],
+  'carne':[{p:'🇨🇳 China',s:96,d:'Muito Alta',c:'+19%',t:'US$3.800/ton'},{p:'🇸🇦 Arábia Saudita',s:90,d:'Alta',c:'+14%',t:'US$4.100/ton'}],
+};
+function runMatch(){
+  const q=document.getElementById('mq')?.value.toLowerCase().trim()||'';
+  if(!q){document.getElementById('match-res').innerHTML='';return;}
+  const key=Object.keys(MATCHDB).find(k=>q.includes(k));
+  const r=key?MATCHDB[key]:null;
+  const mr=document.getElementById('match-res');if(!mr)return;
+  if(!r){mr.innerHTML=`<div style="background:var(--exp3);border:1px solid var(--borderE);border-radius:var(--r2);padding:1rem;text-align:center"><div style="font-weight:700;color:var(--exp);margin-bottom:.3rem">Produto não mapeado ainda</div><div style="font-size:12.5px;color:var(--text2)">Use a IA Export para análise personalizada.</div><button class="btn-sm bse" style="margin-top:.65rem" onclick="go('export-ai')">Analisar com IA →</button></div>`;return;}
+  mr.innerHTML=`<div style="background:var(--exp3);border:1px solid var(--borderE);border-radius:var(--r2);padding:.8rem 1rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem"><div><div style="font-size:.88rem;font-weight:800;color:var(--exp)">🎯 Match Export™ — ${q}</div><div style="font-size:11px;color:var(--text2)">${r.length} mercados encontrados</div></div></div>
+  <div class="grid-auto">${r.map(x=>`<div class="match-card"><div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem"><div class="score-ring">${x.s}</div><div><div style="font-size:.95rem;font-weight:800">${x.p}</div><div style="font-size:10.5px;color:var(--text2)">Score de oportunidade</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin-bottom:.5rem"><div style="background:var(--bg2);border-radius:6px;padding:.35rem;text-align:center"><div style="font-size:9px;color:var(--text2)">Demanda</div><div style="font-size:11px;font-weight:700;color:var(--exp)">${x.d}</div></div><div style="background:var(--bg2);border-radius:6px;padding:.35rem;text-align:center"><div style="font-size:9px;color:var(--text2)">Crescimento</div><div style="font-size:11px;font-weight:700;color:var(--green)">${x.c}</div></div></div><div style="font-size:11.5px;color:var(--text2)">Ticket: <strong style="color:var(--text)">${x.t}</strong></div><div class="pbar mt1"><div class="pbar-f" style="width:${x.s}%"></div></div></div>`).join('')}</div>`;
+}
+
+// RADARS
+const RI=[{i:'🎧',n:'Fones ANC',t:'hot',s:[3,5,7,9,12,15]},{i:'💆',n:'K-Beauty',t:'hot',s:[4,7,10,13,17,20]},{i:'📽️',n:'Mini Projetores',t:'rising',s:[2,4,6,8,10,12]},{i:'🤖',n:'Gadgets IA',t:'hot',s:[2,5,9,14,18,22]},{i:'🌱',n:'Eco Products',t:'new',s:[1,2,3,4,5,7]},{i:'🏋️',n:'Fitness',t:'rising',s:[5,6,7,8,9,10]}];
+const RE=[{i:'☕',n:'Café Especial',t:'hot',s:[5,7,10,13,17,22]},{i:'🌿',n:'Orgânicos',t:'hot',s:[3,5,8,11,15,19]},{i:'💄',n:'Cosméticos',t:'rising',s:[4,6,8,10,13,16]},{i:'🥩',n:'Proteína',t:'hot',s:[6,8,11,14,17,20]},{i:'🍯',n:'Mel',t:'new',s:[2,3,4,5,7,10]},{i:'👟',n:'Calçados',t:'rising',s:[4,5,6,7,8,9]}];
+const TC={hot:'th',rising:'tr',new:'tn'};
+const TL={hot:'Explosivo',rising:'Subindo',new:'Emergente'};
+function renderRadars(){
+  const ri=document.getElementById('rad-imp');
+  if(ri)ri.innerHTML=RI.map(r=>`<div class="rc"><div style="font-size:20px;margin-bottom:.3rem">${r.i}</div><div style="font-size:.82rem;font-weight:700;margin-bottom:.25rem">${r.n}</div><span class="tt ${TC[r.t]}">${TL[r.t]}</span><div class="spark">${r.s.map(h=>`<div class="sb sbn" style="height:${Math.round(h/22*100)}%"></div>`).join('')}</div></div>`).join('');
+  const re=document.getElementById('rad-exp');
+  if(re)re.innerHTML=RE.map(r=>`<div class="rc e"><div style="font-size:20px;margin-bottom:.3rem">${r.i}</div><div style="font-size:.82rem;font-weight:700;margin-bottom:.25rem">${r.n}</div><span class="tt ${TC[r.t]}">${TL[r.t]}</span><div class="spark">${r.s.map(h=>`<div class="sb sbe" style="height:${Math.round(h/22*100)}%"></div>`).join('')}</div></div>`).join('');
+  const ai=document.getElementById('alts-imp');
+  if(ai)ai.innerHTML=['Fone ANC: +34% no Google Trends BR em 24h','Fornecedor em Taiwan: MOQ 50 un, frete -22%','Sérum Vitamina C viral no TikTok — 7.1M views','Câmbio abaixo de R$5,05 — janela ideal para fechar pedidos'].map(t=>`<div class="alert-item"><div class="adot" style="background:var(--amber)"></div><span>${t}</span></div>`).join('');
+  const ae=document.getElementById('alts-exp');
+  if(ae)ae.innerHTML=['Alemanha: cota de café especial aberta por 90 dias','Emirados: +31% em cosméticos brasileiros Q1 2026','EUA: nova regulamentação favorece calçados BR certificados','Portugal: incentivo para empresas brasileiras — até dez/2026'].map(t=>`<div class="alert-item e"><div class="adot" style="background:var(--exp)"></div><span>${t}</span></div>`).join('');
+  const pr=document.getElementById('pais-rad');
+  if(pr)pr.innerHTML=[{f:'🇩🇪',n:'Alemanha',v:'+R$2.1bi',c:'+14%'},{f:'🇺🇸',n:'EUA',v:'+R$5.8bi',c:'+11%'},{f:'🇦🇪',n:'Emirados',v:'+R$890M',c:'+31%'},{f:'🇨🇳',n:'China',v:'+R$9.2bi',c:'+8%'},{f:'🇯🇵',n:'Japão',v:'+R$1.4bi',c:'+12%'},{f:'🇬🇧',n:'UK',v:'+R$780M',c:'+9%'}].map(p=>`<div class="card e"><div style="display:flex;align-items:center;gap:.65rem;margin-bottom:.45rem"><span style="font-size:1.5rem">${p.f}</span><div><div style="font-size:.88rem;font-weight:700">${p.n}</div><div style="font-size:10.5px;color:var(--text2)">Importações do Brasil</div></div></div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:.85rem;font-weight:800;color:var(--exp)">${p.v}</span><span style="background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.23);border-radius:20px;padding:1px 7px;font-size:10px;font-weight:700;color:var(--green)">${p.c}</span></div></div>`).join('');
+}
+renderRadars();
+
+// SIMULATORS
+function calcSim(){
+  const sv=parseFloat(document.getElementById('sv')?.value)||0;
+  const sf=parseFloat(document.getElementById('sf')?.value)||0;
+  const sq=parseInt(document.getElementById('sq')?.value)||1;
+  const sc=parseFloat(document.getElementById('sc')?.value)||5.1;
+  const sa=parseFloat(document.getElementById('sa')?.value)||.4;
+  const sm=parseFloat(document.getElementById('sm')?.value)||120;
+  const cu=(sv+sf/sq)*sc,II=cu*sa,IPI=(cu+II)*.10,P=cu*.0165,C=cu*.076,IC=cu*.12,tot=II+IPI+P+C+IC,cf=cu+tot,pv=cf*(1+sm/100),lu=pv-cf,lt=lu*sq;
+  const f=n=>'R$ '+n.toFixed(2).replace('.',',');
+  const el=document.getElementById('sim-res');if(!el)return;
+  el.innerHTML=`<div class="res-row"><span>Custo BRL</span><span class="rv">${f(cu)}</span></div><div class="res-row"><span>II</span><span class="rv">${f(II)}</span></div><div class="res-row"><span>IPI</span><span class="rv">${f(IPI)}</span></div><div class="res-row"><span>PIS+COFINS</span><span class="rv">${f(P+C)}</span></div><div class="res-row"><span>ICMS</span><span class="rv">${f(IC)}</span></div><div style="background:rgba(0,212,255,.04);border-radius:7px;padding:.4rem .65rem;margin:.25rem 0;display:flex;justify-content:space-between;font-size:13px"><span><strong>Total impostos</strong></span><span class="rv" style="color:var(--amber)">${f(tot)}</span></div><div class="res-row"><span>Custo final/un.</span><span class="rv">${f(cf)}</span></div><div class="res-row"><span>Preço de venda</span><span class="rv" style="color:var(--green)">${f(pv)}</span></div><div class="res-row"><span><strong>Lucro total (${sq}un)</strong></span><span class="rv" style="color:var(--green);font-size:1rem">${f(lt)}</span></div><div class="sim-tip tip-n">💡 ROI ${Math.round(lu/cf*100)}% — ${lu/cf>1.5?'Excelente! Viável para escalar.':'Aumente o volume para melhorar.'}</div>`;
+}
+calcSim();
+
+function calcExp(){
+  const ev=parseFloat(document.getElementById('ev')?.value)||0;
+  const ecp=parseFloat(document.getElementById('ecp')?.value)||0;
+  const ef=parseFloat(document.getElementById('ef')?.value)||0;
+  const es=parseFloat(document.getElementById('es')?.value)||0;
+  const ec=parseFloat(document.getElementById('ec')?.value)||5.1;
+  const edo=parseFloat(document.getElementById('edo')?.value)||0;
+  const sv=ev*(es/100),FOB=ev+ef,CIF=FOB+sv,lu=ev-ecp-ef-sv-edo,mg=ev>0?lu/ev*100:0,usd=ev/ec;
+  const f=n=>'R$ '+n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const el=document.getElementById('exp-res');if(!el)return;
+  el.innerHTML=`<div class="res-row"><span>Valor</span><span class="rve">${f(ev)} / US$${usd.toFixed(0)}</span></div><div class="res-row"><span>Preço FOB</span><span class="rve">${f(FOB)}</span></div><div class="res-row"><span>Preço CIF</span><span class="rve">${f(CIF)}</span></div><div class="res-row"><span>Seguro</span><span class="rve">${f(sv)}</span></div><div class="res-row"><span>Custo produção</span><span class="rve">${f(ecp)}</span></div><div class="res-row"><span>Desp. operacionais</span><span class="rve">${f(edo)}</span></div><div class="res-row"><span>Lucro líquido</span><span class="rve">${f(lu)}</span></div><div class="res-row"><span><strong>Margem líquida</strong></span><span class="rve" style="color:${mg>=30?'var(--green)':'var(--amber)'};font-size:1rem">${mg.toFixed(1)}%</span></div><div class="sim-tip tip-e">🚢 ${mg>=40?'Alta rentabilidade!':mg>=20?'Negociar frete.':'Revisar custos ou aumentar volume.'}</div>`;
+}
+calcExp();
+
+// INTEL — ARBITRAGEM
+const ARBD={
+  fone:{br:149,ps:[{n:'China',f:'🇨🇳',u:22,x:110,y:90},{n:'Coreia',f:'🇰🇷',u:31,x:575,y:88},{n:'Taiwan',f:'🇹🇼',u:27,x:550,y:112},{n:'Índia',f:'🇮🇳',u:19,x:420,y:118},{n:'EUA',f:'🇺🇸',u:89,x:145,y:106},{n:'Brasil',f:'🇧🇷',u:29,x:205,y:176,br:true}]},
+  massag:{br:89,ps:[{n:'China',f:'🇨🇳',u:11,x:110,y:90},{n:'Coreia',f:'🇰🇷',u:18,x:575,y:88},{n:'Japão',f:'🇯🇵',u:22,x:610,y:106},{n:'Índia',f:'🇮🇳',u:9,x:420,y:118},{n:'Brasil',f:'🇧🇷',u:17,x:205,y:176,br:true}]},
+  proj:{br:269,ps:[{n:'China',f:'🇨🇳',u:44,x:110,y:90},{n:'Taiwan',f:'🇹🇼',u:55,x:550,y:112},{n:'EUA',f:'🇺🇸',u:149,x:145,y:106},{n:'Brasil',f:'🇧🇷',u:53,x:205,y:176,br:true}]},
+  watch:{br:179,ps:[{n:'China',f:'🇨🇳',u:30,x:110,y:90},{n:'Taiwan',f:'🇹🇼',u:38,x:550,y:112},{n:'EUA',f:'🇺🇸',u:199,x:145,y:106},{n:'Brasil',f:'🇧🇷',u:35,x:205,y:176,br:true}]},
+};
+function renderArb(){
+  const key=document.getElementById('arb-p')?.value;if(!key)return;
+  const d=ARBD[key],all=d.ps,br=all.find(p=>p.br),max=Math.max(...all.map(p=>p.u)),min=Math.min(...all.filter(p=>!p.br).map(p=>p.u));
+  let h=`<rect width="720" height="240" rx="10" fill="rgba(12,18,32,.9)"/>`;
+  for(let x=0;x<720;x+=90)h+=`<line x1="${x}" y1="0" x2="${x}" y2="240" stroke="rgba(255,255,255,.02)"/>`;
+  for(let y=0;y<240;y+=48)h+=`<line x1="0" y1="${y}" x2="720" y2="${y}" stroke="rgba(255,255,255,.02)"/>`;
+  all.filter(p=>!p.br).sort((a,b)=>a.u-b.u).slice(0,2).forEach((p,i)=>{
+    h+=`<line x1="${p.x}" y1="${p.y+16}" x2="${br.x}" y2="${br.y}" stroke="rgba(0,212,255,${i?.15:.4})" stroke-width="${i?1:2}" stroke-dasharray="${i?'4,4':'none'}"/>`;
+  });
+  all.forEach(p=>{
+    const r=14+Math.round((p.u/max)*16),ib=!!p.br,ic=p.u===min;
+    const fl=ib?'rgba(0,212,255,.2)':ic?'rgba(0,229,160,.15)':'rgba(255,255,255,.04)';
+    const st=ib?'#00d4ff':ic?'#00e5a0':'rgba(255,255,255,.1)';
+    const tc=ib?'#00d4ff':ic?'#00e5a0':'#7a8faf';
+    h+=`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fl}" stroke="${st}" stroke-width="1.5"/>`;
+    h+=`<text x="${p.x}" y="${p.y+4}" text-anchor="middle" font-size="11" fill="${tc}">${p.f}</text>`;
+    h+=`<text x="${p.x}" y="${p.y+r+11}" text-anchor="middle" font-size="9" fill="${tc}">${p.n}</text>`;
+    h+=`<text x="${p.x}" y="${p.y+r+20}" text-anchor="middle" font-size="9" fill="${tc}">US$${p.u}</text>`;
+  });
+  const svg=document.getElementById('arb-svg');if(svg)svg.innerHTML=h;
+  const best=all.filter(p=>!p.br).sort((a,b)=>a.u-b.u)[0],mg=((br.u-best.u*1.4)/br.u*100);
+  const tip=document.getElementById('arb-tip');if(tip)tip.innerHTML=`💡 Melhor: importar de <strong>${best.f} ${best.n}</strong> (US$${best.u}) → vender por R$${d.br} → margem estimada <strong>${mg.toFixed(0)}%</strong>`;
+}
+
+// TIMING
+function tpL(){
+  const v=parseInt(document.getElementById('tp')?.value||50);
+  const el=document.getElementById('tp-v');if(el)el.textContent=['Caindo forte','Caindo','Estável','Subindo','Subindo forte'][Math.min(Math.floor(v/25),4)];
+}
+function calcTiming(){
+  const cam=parseFloat(document.getElementById('tc')?.value||5.1);
+  const dem=parseInt(document.getElementById('ts')?.value||65);
+  const est=parseInt(document.getElementById('te')?.value||70);
+  const pr=parseInt(document.getElementById('tp')?.value||50);
+  const cS=cam<=5?100:cam<=5.2?80:cam<=5.5?55:cam<=5.9?30:10;
+  const tot=Math.round(cS*.35+dem*.25+est*.20+pr*.20);
+  const arc=document.getElementById('garc');if(arc){arc.setAttribute('stroke-dashoffset',251.2-(tot/100)*251.2);const col=tot>=70?'#00e5a0':tot>=45?'#00d4ff':'#f5a623';arc.setAttribute('stroke',col);document.getElementById('gnum').textContent=tot;document.getElementById('gnum').setAttribute('fill',col);}
+  const cf=[{m:80,l:'🟢 COMPRE AGORA',c:'var(--green)',d:'Câmbio favorável + demanda alta. Feche hoje.'},{m:60,l:'🔵 BOM MOMENTO',c:'var(--neon)',d:'Condições favoráveis. Risco controlado.'},{m:40,l:'🟡 AGUARDE',c:'var(--amber)',d:'Condições mistas. Monitore câmbio.'},{m:0,l:'🔴 EVITE',c:'var(--red)',d:'Condições desfavoráveis. Espere.'}];
+  const c=cf.find(x=>tot>=x.m);
+  const tl=document.getElementById('t-lbl');if(tl){tl.style.color=c.c;tl.textContent=c.l;}
+  const td=document.getElementById('t-desc');if(td)td.textContent=c.d;
+  const tb=document.getElementById('t-bars');
+  if(tb)tb.innerHTML=[{l:'Câmbio',s:cS,i:'💱'},{l:'Demanda',s:dem,i:'📈'},{l:'Estoque',s:est,i:'📦'},{l:'Preço',s:pr,i:'🔮'}].map(b=>`<div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;width:14px">${b.i}</span><span style="font-size:10.5px;color:var(--text2);width:58px">${b.l}</span><div style="flex:1;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden"><div style="height:100%;width:${b.s}%;background:${b.s>=70?'var(--green)':b.s>=45?'var(--neon)':'var(--amber)'};border-radius:2px"></div></div><span style="font-size:10px;color:var(--text2);width:20px;text-align:right">${b.s}</span></div>`).join('');
+}
+
+// NICHO
+const NS={sat:90,tend:60,barr:50,marg:60};
+function selN(btn,g){document.querySelectorAll(`[data-g="${g}"]`).forEach(b=>b.classList.remove('act','acte'));btn.classList.add('act');NS[g]=parseInt(btn.dataset.v);calcNicho();}
+function calcNicho(){
+  const sc=Math.round((100-NS.sat)*.25+NS.tend*.30+NS.barr*.20+NS.marg*.25);
+  const el=document.getElementById('nicho-out');if(!el)return;
+  const vs=[{m:75,v:'✅ Altamente viável',c:'var(--green)',d:'Excelente combinação. Aja antes da concorrência.'},{m:55,v:'🔵 Nicho interessante',c:'var(--exp)',d:'Bom potencial. Comece com volume teste.'},{m:35,v:'🟡 Nicho arriscado',c:'var(--amber)',d:'Fatores desfavoráveis. Diferencie-se.'},{m:0,v:'🔴 Nicho crítico',c:'var(--red)',d:'Saturação ou margem baixa.'}];
+  const v=vs.find(x=>sc>=x.m);
+  el.innerHTML=`<div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap"><div style="text-align:center;flex-shrink:0"><div style="font-size:2.8rem;font-weight:900;line-height:1;color:${v.c}">${sc}</div><div style="font-size:10px;color:var(--text2);text-transform:uppercase">Viabilidade</div></div><div style="flex:1;min-width:150px"><div style="font-size:.95rem;font-weight:800;color:${v.c};margin-bottom:.3rem">${v.v}</div><div style="font-size:12.5px;color:var(--text2);line-height:1.55">${v.d}</div></div><div style="flex:1;min-width:170px;display:flex;flex-direction:column;gap:.45rem">${[{l:'Oportunidade',v:100-NS.sat},{l:'Tendência',v:NS.tend},{l:'Facilidade',v:NS.barr},{l:'Margem',v:NS.marg}].map(b=>`<div><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text2);margin-bottom:2px"><span>${b.l}</span><span>${b.v}%</span></div><div style="height:4px;background:var(--bg2);border-radius:2px;overflow:hidden"><div style="height:100%;width:${b.v}%;background:${b.v>=70?'var(--green)':b.v>=45?'var(--exp)':'var(--amber)'};border-radius:2px"></div></div></div>`).join('')}</div></div>`;
+}
+calcNicho();
+function nichoAI(){
+  const sc=document.getElementById('nicho-out')?.querySelector('[style*="2.8rem"]')?.textContent||'?';
+  qc(`Analise nicho: Saturação: ${document.querySelector('[data-g="sat"].act')?.textContent} | Tendência: ${document.querySelector('[data-g="tend"].act')?.textContent} | Barreira: ${document.querySelector('[data-g="barr"].act')?.textContent} | Margem: ${document.querySelector('[data-g="marg"].act')?.textContent} | Score: ${sc}/100. Estratégias?`,'exp');go('export-ai');
+}
+
+// INCOTERMS
+const IS={cli:'ini',dst:'eur',car:'gran'};
+function sI(btn,g){document.querySelectorAll(`[data-ig="${g}"]`).forEach(b=>b.classList.remove('acte'));btn.classList.add('acte');IS[g]=btn.dataset.iv;calcInco();}
+function calcInco(){
+  const rs=[{c:s=>s.cli==='ini',code:'CIF',full:'Cost, Insurance and Freight',ml:'Ideal para clientes inexperientes. Você controla tudo e cobra mais.',q:'Primeiro pedido de novo cliente'},{c:s=>s.cli==='grd'&&s.dst==='eur',code:'EXW',full:'Ex Works',ml:'Para grandes empresas europeias com logística própria.',q:'Cliente tem operador logístico dedicado'},{c:s=>s.car==='aer',code:'FCA',full:'Free Carrier',ml:'Perfeito para aéreas e pequenos volumes. Moderno e flexível.',q:'Cargas aéreas ou express'},{c:s=>s.dst==='asi',code:'FOB',full:'Free On Board',ml:'Padrão no comércio com Ásia. Equilibrado para ambas as partes.',q:'Containers para China, Japão, Coreia'},{c:()=>true,code:'DDP',full:'Delivered Duty Paid',ml:'Máxima conveniência para o comprador. Fideliza clientes.',q:'Clientes recorrentes na América Latina'}];
+  const rule=rs.find(r=>r.c(IS));
+  const el=document.getElementById('inco-out');if(!el)return;
+  el.innerHTML=`<div style="display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;margin-bottom:.7rem"><div style="background:var(--exp3);border:1px solid var(--borderE);border-radius:9px;padding:.55rem .9rem;text-align:center;flex-shrink:0"><div style="font-size:1.8rem;font-weight:900;color:var(--exp)">${rule.code}</div><div style="font-size:9.5px;color:var(--text2)">${rule.full}</div></div><div style="flex:1;min-width:140px"><div style="font-size:.85rem;font-weight:700;color:var(--exp);margin-bottom:.25rem">✅ Recomendado para seu perfil</div><div style="font-size:12px;color:var(--text2);line-height:1.5">${rule.ml}</div></div></div><div style="font-size:12px;color:var(--text2)">📍 Quando usar: <strong style="color:var(--text)">${rule.q}</strong></div>`;
+}
+document.querySelectorAll('[data-ig]').forEach(b=>b.addEventListener('click',function(){sI(this,this.dataset.ig)}));
+
+// DOCS CHECKLIST
+const DOCS=[
+  {n:'RE — Registro de Exportação',d:'Obrigatório no SISCOMEX para todas as exportações'},
+  {n:'DU-E — Declaração Única de Exportação',d:'Documento unificado que reúne RE e NF-e'},
+  {n:'Invoice Comercial',d:'Documento de cobrança enviado ao importador estrangeiro'},
+  {n:'Packing List',d:'Lista de volumes, pesos e conteúdos da carga'},
+  {n:'Bill of Lading (BL) — Marítimo',d:'Contrato de transporte marítimo'},
+  {n:'Airway Bill (AWB) — Aéreo',d:'Documento de transporte aéreo'},
+  {n:'Certificado de Origem',d:'Comprova a origem brasileira para benefícios tarifários'},
+  {n:'Habilitação RADAR — Receita Federal',d:'Obrigatório para operar no SISCOMEX'},
+  {n:'NCM / HS Code do produto',d:'Classificação fiscal para exportação'},
+  {n:'Certificado Fitossanitário',d:'Para produtos agropecuários — emitido pelo MAPA'},
+];
+let docsDone=new Set();
+function renderDocs(){
+  const el=document.getElementById('docs-list');if(!el)return;
+  el.innerHTML=DOCS.map((d,i)=>`<div class="doc-section" style="margin-bottom:.5rem"><div class="doc-item"><div class="dchk${docsDone.has(i)?' done':''}" onclick="toggleDoc(${i},this)"></div><div><div style="font-weight:600;font-size:12.5px">${d.n}</div><div style="font-size:11px;color:var(--text2)">${d.d}</div></div></div></div>`).join('');
+  updateDocProg();
+}
+function toggleDoc(i,el){docsDone.has(i)?docsDone.delete(i):docsDone.add(i);el.classList.toggle('done');updateDocProg();}
+function updateDocProg(){const p=document.getElementById('doc-prog');if(p)p.textContent=`${docsDone.size} / ${DOCS.length}`;}
+
+// CHAT AI
+const SYS={
+  imp:`You are BlackPort's import specialist. Detect the user's language from their message and reply in that same language. Be practical and results-focused for serious importers and resellers.`,
+  exp:`You are BlackPort's export specialist. Detect the user's language from their message and reply in that same language. Focus on international markets, documentation, logistics and finding global buyers.`
+};
+async function sendMsg(mode){
+  const inpId=mode==='imp'?'ci-imp':'ci-exp',boxId=mode==='imp'?'cm-imp':'cm-exp';
+  const inp=document.getElementById(inpId);if(!inp)return;
+  const msg=inp.value.trim();if(!msg)return;
+  inp.value='';
+  const box=document.getElementById(boxId);if(!box)return;
+  box.innerHTML+=`<div class="msg user ${mode==='exp'?'e':''}">${msg}</div>`;
+  const lid='l'+Date.now();
+  box.innerHTML+=`<div class="msg ld" id="${lid}">...</div>`;
+  box.scrollTop=box.scrollHeight;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:900,system:SYS[mode],messages:[{role:'user',content:msg}]})});
+    const d=await res.json();
+    const reply=d.content?.[0]?.text||'Error.';
+    document.getElementById(lid).outerHTML=`<div class="msg bot">${reply.replace(/\n/g,'<br>')}</div>`;
+  }catch{document.getElementById(lid).outerHTML=`<div class="msg bot" style="color:var(--red)">Connection error. Try again.</div>`;}
+  box.scrollTop=box.scrollHeight;
+}
+function qc(t,mode){
+  const inp=document.getElementById(mode==='imp'?'ci-imp':'ci-exp');
+  if(inp){inp.value=t;sendMsg(mode);}
+}
+
+// AFFILIATES
+function afCad(){
+  const n=document.getElementById('af-n')?.value.trim(),e=document.getElementById('af-e')?.value.trim(),w=document.getElementById('af-w')?.value.trim(),c=document.getElementById('af-c')?.value;
+  if(!n||!e||!w||!c){alert('Preencha todos os campos.');return;}
+  alert(`✅ Cadastro recebido, ${n}!\n\nEm até 24h você receberá seu link de afiliado.\n\nE-mail: ${e}`);
+}
+
+// INIT
+tpL();calcTiming();calcNicho();
+</script>
+</body>
+</html>
